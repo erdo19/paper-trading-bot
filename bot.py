@@ -1,0 +1,216 @@
+"""S&P 500 momentum botu (varsayılan: KAĞIT / simülasyon modu).
+
+Kullanım:
+  python bot.py once        # bir tur
+  python bot.py loop        # borsa açıkken saatte bir
+  python bot.py backtest    # son ~1.5 yılda test (Claude'suz)
+  python bot.py status      # bakiye ve pozisyonlar
+  python bot.py scan        # şu an en güçlü 10 aday
+"""
+import os
+import sys
+import time
+from dataclasses import replace
+from datetime import datetime, timezone
+
+from analyst import claude_available, review_buy
+from broker import PaperBroker
+from config import CONFIG
+from market import fetch_closes, market_open, sp500_symbols
+from risk import RiskManager
+from notify import notify
+from strategy import compute, market_bull, ranked_candidates, should_exit, snapshot
+
+
+def live_config(cfg):
+    """BOT_MODE=live ise küçük hesaba göre ayar: tek pozisyon, tam hisse, limitler sermayeyle orantılı."""
+    if os.environ.get("BOT_MODE") != "live":
+        return cfg
+    if os.environ.get("LIVE_TRADING_CONFIRMED") != "yes":
+        raise SystemExit("Canlı mod için LIVE_TRADING_CONFIRMED=yes gerekir.")
+    cap = float(os.environ["LIVE_CAPITAL"])
+    return replace(cfg, mode="live", starting_capital=cap, max_positions=1, max_position_pct=0.95,
+                   min_order_value=1.0, daily_loss_limit=round(cap * 0.05, 2), max_drawdown=round(cap * 0.15, 2),
+                   whole_shares=True, state_file="state/live_state.json", log_file="state/live_trades.csv")
+
+
+def make_broker(cfg):
+    if cfg.mode == "live":
+        from live_broker import LiveBroker
+        return LiveBroker(cfg)
+    return PaperBroker(cfg)
+
+
+def load_data(cfg, period="2y"):
+    syms = sp500_symbols()
+    if cfg.regime_symbol not in syms:
+        syms = syms + [cfg.regime_symbol]
+    return compute(fetch_closes(syms, period))
+
+
+def step(cfg, broker, risk, ind, i, ts, use_claude=False, log=print):
+    """Bir karar turu. Canlı (kağıt) çalışma ve backtest aynı kodu kullanır."""
+    st = broker.state
+    prices = ind["close"].iloc[i]
+    equity = broker.equity(prices)
+    risk.new_day(st, ts.date().isoformat(), equity)
+
+    # 1) Kill switch: her şeyi sat ve dur
+    if st["halted"] or risk.kill_switch_hit(st, equity):
+        for sym in list(st["positions"]):
+            broker.sell(sym, float(prices[sym]), "kill switch", ts.isoformat())
+        log(f"KILL SWITCH: değer ${broker.equity(prices):.2f}. Bot durdu, manuel inceleme gerekli.")
+        return
+
+    ranked = ranked_candidates(ind, i, cfg.regime_symbol)
+    rank_of = {sym: n for n, (sym, _) in enumerate(ranked)}
+
+    # 2) Çıkışlar
+    for sym in list(st["positions"]):
+        price = float(prices[sym])
+        why = risk.stop_reason(st["positions"][sym], price) or should_exit(ind, i, sym, rank_of.get(sym), cfg.keep_top)
+        if why:
+            pnl = broker.sell(sym, price, why, ts.isoformat())
+            log(f"SAT {sym} @ {price:.2f} ({why}) PnL ${pnl:+.2f}")
+
+    # 3) Girişler: en güçlü adaylardan boş yer kadar. Piyasa düşüşteyse daha az pozisyon.
+    cap = cfg.max_positions if market_bull(ind, i, cfg.regime_symbol) else cfg.bear_max_positions
+    reviews = 0
+    for sym, score in ranked[: cfg.keep_top]:
+        if len(st["positions"]) >= cap:
+            break
+        if sym in st["positions"]:
+            continue
+        equity = broker.equity(prices)
+        size, why = risk.buy_size(st, equity)
+        if size == 0:
+            break
+        if cfg.whole_shares and float(prices[sym]) * (1 + cfg.limit_buffer_pct) > size:
+            continue   # 1 tam hisse bile bütçeyi aşıyor
+        reason = f"momentum {score*100:+.0f}% (sıra {rank_of[sym] + 1})"
+        if use_claude:
+            if reviews >= cfg.claude_reviews_per_run:
+                break
+            reviews += 1
+            v = review_buy(sym, snapshot(ind, i, sym), cfg.claude_model)
+            if v.action != "BUY" or v.confidence < cfg.claude_min_confidence:
+                log(f"{sym}: Claude veto ({v.confidence:.2f}): {v.reason}")
+                continue
+            reason += f" + Claude ({v.confidence:.2f}): {v.reason}"
+        broker.buy(sym, size, float(prices[sym]), reason, ts.isoformat())
+        log(f"AL {sym} ${size:.2f} @ {float(prices[sym]):.2f} | {reason}")
+
+
+def daily_summary(cfg):
+    """Hafta içi 16:00 New York sonrası, günde bir kez gün sonu özeti yazar ve bildirim gönderir."""
+    from market import NY
+    ny = datetime.now(NY)
+    day = ny.date().isoformat()
+    path = "state/daily_summary.csv"
+    if ny.weekday() >= 5 or ny.hour < 16:
+        return
+    if os.path.exists(path) and any(line.startswith(day) for line in open(path)):
+        return
+    b = PaperBroker(cfg)
+    if not b.state.get("day"):
+        return
+    closes = load_data(cfg, period="1y")["close"].iloc[-1]
+    eq = b.equity(closes)
+    day_pnl = eq - b.state.get("day_start_equity", eq)
+    total = eq - cfg.starting_capital
+    trades = 0
+    if os.path.exists(cfg.log_file):
+        trades = sum(1 for line in open(cfg.log_file) if line.startswith(day))
+    pos = ", ".join(f"{s} ({(float(closes[s]) / p['entry'] - 1) * 100:+.1f}%)" for s, p in b.state["positions"].items()) or "yok"
+    new = not os.path.exists(path)
+    with open(path, "a") as f:
+        if new:
+            f.write("date,equity,day_pnl,total_pnl,trades,positions\n")
+        f.write(f"{day},{eq:.2f},{day_pnl:.2f},{total:.2f},{trades},\"{pos}\"\n")
+    notify("Gün sonu özeti", f"Değer ${eq:.2f} | Bugün ${day_pnl:+.2f} | Toplam ${total:+.2f} | {trades} işlem | Pozisyonlar: {pos}")
+
+
+def run_once(cfg=None):
+    cfg = cfg or live_config(CONFIG)
+    now = datetime.now(timezone.utc)
+    if not market_open():
+        print(f"[{now:%Y-%m-%d %H:%M} UTC] Borsa (ana seans) kapalı, işlem yok.", flush=True)
+        try:
+            daily_summary(cfg)
+        except Exception as e:
+            print(f"Gün sonu özeti yazılamadı: {e}", flush=True)
+        return
+    broker, risk = make_broker(cfg), RiskManager(cfg)
+    try:
+        ind = load_data(cfg)
+        use_claude = cfg.use_claude and claude_available()
+        print(f"[{cfg.mode.upper()}] [{now:%Y-%m-%d %H:%M} UTC] {ind['close'].shape[1]} hisse tarandı | Claude: {'açık' if use_claude else 'kapalı'}")
+        step(cfg, broker, risk, ind, len(ind["close"]) - 1, now, use_claude)
+        broker.save()
+        print(f"Toplam değer: ${broker.equity(ind['close'].iloc[-1]):.2f} (başlangıç ${cfg.starting_capital:.2f})", flush=True)
+    finally:
+        if hasattr(broker, "close"):
+            broker.close()
+
+
+def backtest(cfg=CONFIG, ind=None, start=200):
+    """Claude kullanılmaz. Not: bugünkü S&P 500 listesi kullanıldığı için sonuçlar
+    biraz iyimser olabilir (endeksten çıkan zayıf hisseler listede yok)."""
+    cfg = replace(cfg, state_file="state/backtest_state.json", log_file="state/backtest_trades.csv")
+    for f in (cfg.state_file, cfg.log_file):
+        if os.path.exists(f):
+            os.remove(f)
+    ind = ind or load_data(cfg)
+    broker, risk = PaperBroker(cfg), RiskManager(cfg)
+    closes = ind["close"]
+    for i in range(start, len(closes)):
+        step(cfg, broker, risk, ind, i, closes.index[i].to_pydatetime(), log=lambda *_: None)
+        if broker.state["halted"]:
+            break
+    import csv
+    with open(cfg.log_file) if os.path.exists(cfg.log_file) else open(os.devnull) as f:
+        sells = [r for r in csv.DictReader(f) if r.get("side") == "SELL"]
+    wins = sum(float(r["pnl"]) > 0 for r in sells)
+    final = broker.equity(closes.iloc[-1])
+    spy = cfg.starting_capital * closes[cfg.regime_symbol].iloc[-1] / closes[cfg.regime_symbol].iloc[start]
+    days = len(closes) - start
+    print(f"Backtest {days} işlem günü, {closes.shape[1]} hisse | kapanan işlem: {len(sells)} (kazanan {wins})")
+    print(f"Bot: ${final:.2f}  |  SPY al-tut: ${spy:.2f}  |  Kill switch: {broker.state['halted']}")
+    print(f"Açık pozisyonlar: {', '.join(broker.state['positions']) or 'yok'}")
+    return final, spy
+
+
+def scan(cfg=CONFIG, top=10):
+    ind = load_data(cfg)
+    i = len(ind["close"]) - 1
+    ranked = ranked_candidates(ind, i, cfg.regime_symbol)
+    spy = snapshot(ind, i, cfg.regime_symbol)
+    bull = spy['close'] > spy['sma200']
+    print(f"SPY {spy['close']:.2f} | 200 günlük ort. {spy['sma200']:.2f} | piyasa {'YUKARI' if bull else 'AŞAĞI'} | "
+          f"en fazla {cfg.max_positions if bull else cfg.bear_max_positions} pozisyon")
+    for n, (sym, score) in enumerate(ranked[:top], 1):
+        s = snapshot(ind, i, sym)
+        print(f"{n:2}. {sym:6} {s['close']:9.2f}  momentum {score*100:+6.1f}%  RSI {s['rsi']:.0f}")
+
+
+def status(cfg=None):
+    cfg = cfg or live_config(CONFIG)
+    b = PaperBroker(cfg)   # sadece kayıtlı durumu okur, IBKR'ye bağlanmaz
+    print(f"Nakit: ${b.state['cash']:.2f}")
+    for sym, p in b.state["positions"].items():
+        print(f"{sym}: {p['qty']:.6f} adet @ {p['entry']:.2f} (maliyet ${p['cost']:.2f})")
+    print(f"Durdu mu: {b.state['halted']}")
+
+
+if __name__ == "__main__":
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "once"
+    if cmd == "loop":
+        while True:
+            try:
+                run_once()
+            except Exception as e:
+                print(f"Hata: {e}; bir sonraki turda tekrar denenecek.", flush=True)
+            time.sleep(CONFIG.check_minutes * 60)
+    else:
+        {"once": run_once, "backtest": backtest, "status": status, "scan": scan}.get(cmd, lambda: print(__doc__))()
