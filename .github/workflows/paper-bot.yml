@@ -4,7 +4,11 @@ on:
   schedule:
     - cron: "35 14-20 * * 1-5"   # 09:35-15:35 New York (EST): saatlik işlem turu
     - cron: "15 21 * * 1-5"      # 16:15 New York: gün sonu özeti
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "once | scan | status | backtest"
+        default: "once"
 
 permissions:
   contents: write
@@ -25,7 +29,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Bot turu (kağıt modu)
-        run: python bot.py once 2>&1 | tee -a state/bot.log
+        run: python bot.py ${{ inputs.command || 'once' }} 2>&1 | tee -a state/bot.log
       - name: Durumu depoya kaydet
         run: |
           git config user.name "paper-bot"
