@@ -26,3 +26,14 @@ Fiyat: $134.73
 Tutar: $57.94
 Kâr/Zarar: $+0.94
 Neden: Örnek mesaj, gerçek işlem değil
+🔔 🧪 TEST — 🟢 ALIM AAPL (kağıt): Tarih: 07.12.2026 19:37 (Toronto)
+Adet: 0.1620
+Fiyat: $349.63
+Tutar: $57.00
+Neden: Örnek mesaj, gerçek işlem değil
+🔔 🧪 TEST — 🔴 SATIŞ AAPL (kağıt): Tarih: 07.12.2026 19:37 (Toronto)
+Adet: 0.1620
+Fiyat: $342.30
+Tutar: $55.11
+Kâr/Zarar: $-1.89
+Neden: Örnek mesaj, gerçek işlem değil
