@@ -86,6 +86,13 @@ class AnalystAgent:
         os.makedirs(os.path.dirname(SPEND_FILE), exist_ok=True)
         json.dump(sp, open(SPEND_FILE, "w"), indent=1)
         print(f"Claude maliyeti ${cost:.3f}, {n_search} web araması (bugün ${sp['days'][today]:.2f}, toplam ${sp['total']:.2f})", flush=True)
+        if searches and not n_search:
+            kinds = [getattr(b, "type", "?") for b in resp.content]
+            print(f"Uyarı: web araması yapılmadı. stop={resp.stop_reason} bloklar={kinds}", flush=True)
+            for blk in resp.content:
+                if getattr(blk, "type", "") == "web_search_tool_result":
+                    print("Arama sonucu:", str(getattr(blk, "content", ""))[:300], flush=True)
+        self.last_searches = n_search
         if resp.stop_reason == "refusal":
             return None
         return resp.parsed_output
