@@ -20,11 +20,18 @@ def telegram_chat_id() -> str | None:
     """TELEGRAM_CHAT_ID yoksa, bota en son yazılan mesajın sohbetini kullanır."""
     if os.environ.get("TELEGRAM_CHAT_ID"):
         return os.environ["TELEGRAM_CHAT_ID"]
+    cache = "state/telegram_chat_id"
+    if os.path.exists(cache):
+        return open(cache).read().strip()
     updates = _tg("getUpdates").get("result", [])
     for u in reversed(updates):
         msg = u.get("message") or u.get("edited_message") or {}
         if msg.get("chat", {}).get("id"):
-            return str(msg["chat"]["id"])
+            chat = str(msg["chat"]["id"])
+            os.makedirs("state", exist_ok=True)
+            with open(cache, "w") as f:      # Telegram güncellemeleri 24 saatte silinir; kimliği sakla
+                f.write(chat)
+            return chat
     return None
 
 
