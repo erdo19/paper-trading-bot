@@ -229,8 +229,13 @@ def run_once(cfg=None):
         step(cfg, broker, risk, ind, len(ind["close"]) - 1, now, team)
         broker.save()
         try:
+            from agents import newsroom
+            moved = newsroom.big_moves(ind, team.news)
             team.news.market_movers()
             team.news.telegram_digest()
+            looked = [v[0] for v in team.news.seen.values() if v[0].replace("-", "").isalnum()]
+            newsroom.rating_changes(list(broker.state["positions"]) + moved + looked)
+            newsroom.earnings_results()
         except Exception as e:
             print(f"Haber özeti gönderilemedi: {type(e).__name__}: {e}", flush=True)
         print(f"Toplam değer: ${broker.equity(ind['close'].iloc[-1]):.2f} (başlangıç ${cfg.starting_capital:.2f})", flush=True)
@@ -342,5 +347,12 @@ if __name__ == "__main__":
             team.news.market_movers()
             print(f"{len(team.news.seen)} başlık okundu", flush=True)
             team.news.telegram_digest()
-        {"once": run_once, "claude": claude_test, "news": news_now, "backtest": backtest, "status": status, "scan": scan,
+        def brief():
+            """09:00 ET sabah özeti (News grubuna)."""
+            from agents import newsroom
+            from agents.analyst import AnalystAgent
+            from analyst import claude_available
+            newsroom.morning_brief(AnalystAgent(CONFIG, claude_available()))
+            newsroom.earnings_results()
+        {"once": run_once, "claude": claude_test, "news": news_now, "brief": brief, "backtest": backtest, "status": status, "scan": scan,
          "telegram": telegram_test, "demo": demo}.get(cmd, lambda: print(__doc__))()
