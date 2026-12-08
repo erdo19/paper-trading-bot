@@ -82,3 +82,7 @@ Toplam değer: $299.21 (başlangıç $300.00)
 Ekip: Analyst kural tabanlı (Claude anahtarı yok)
 Regime: savunma (SPY 200g ort. altında, VIX 21.9) -> en fazla 2 pozisyon
 Toplam değer: $299.46 (başlangıç $300.00)
+Claude açık mı: True | model: claude-sonnet-5-5
+MRNA başlıklar: ['FDA revamps mRNA policies ahead of Moderna’s cancer vaccine filing', 'Prediction: Here’s What Needs to Happen for Moderna’s Stock to Soar in 2027', 'Is Moderna Stock Outperforming the S&P 500?'] | duygu +1.00 | insider 0
+Claude maliyeti $0.014 (bugün $0.01, toplam $0.01)
+Karar (claude): ALMA, güven 0.70 — The trend is strong (price well above the 50- and 200-day SMAs, momentum 4.42), but RSI of 73 is overbought and the close is about 12% above the SMA50, so a pullback is likely and the entry risk is poor. Moderna's regulatory news is a speculative catalyst, and I did not verify it against current news or the earnings and macro calendar, so I would wait for a pullback before buying.

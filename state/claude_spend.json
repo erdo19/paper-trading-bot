@@ -1,0 +1,13 @@
+{
+ "total": 0.0136,
+ "days": {
+  "2026-12-08": 0.0136
+ },
+ "cache": {
+  "2026-12-08:MRNA": {
+   "ok": false,
+   "conf": 0.7,
+   "reason": "The trend is strong (price well above the 50- and 200-day SMAs, momentum 4.42), but RSI of 73 is overbought and the close is about 12% above the SMA50, so a pullback is likely and the entry risk is poor. Moderna's regulatory news is a speculative catalyst, and I did not verify it against current news or the earnings and macro calendar, so I would wait for a pullback before buying."
+  }
+ }
+}
