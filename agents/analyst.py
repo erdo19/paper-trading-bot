@@ -85,7 +85,7 @@ class AnalystAgent:
         sp["days"][today] = round(sp["days"].get(today, 0.0) + cost, 4)
         os.makedirs(os.path.dirname(SPEND_FILE), exist_ok=True)
         json.dump(sp, open(SPEND_FILE, "w"), indent=1)
-        print(f"Claude maliyeti ${cost:.3f} (bugün ${sp['days'][today]:.2f}, toplam ${sp['total']:.2f})", flush=True)
+        print(f"Claude maliyeti ${cost:.3f}, {n_search} web araması (bugün ${sp['days'][today]:.2f}, toplam ${sp['total']:.2f})", flush=True)
         if resp.stop_reason == "refusal":
             return None
         return resp.parsed_output

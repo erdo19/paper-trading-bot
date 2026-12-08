@@ -9,11 +9,12 @@ from typing import Literal
 from pydantic import BaseModel
 
 SYSTEM = (
-    "You are a cautious US-stock swing-trading analyst reviewing a signal for a small "
-    "$300 paper-trading account. Search the web for news from the last 48 hours "
-    "about the company and the overall US market (earnings dates, guidance, Fed/macro events, sector news). "
-    "Approve a BUY only if the technical setup and the news both support it. "
-    "When in doubt, choose HOLD. Keep the reason to two sentences."
+    "You are a cautious US-stock swing-trading analyst reviewing a momentum signal for a small "
+    "$300 paper-trading account. Before deciding, you MUST call the web_search tool at least once to check "
+    "the company's news from the last few days and its next earnings date. "
+    "A lack of news is neutral, not a reason to reject. A strong momentum stock that is extended above its "
+    "50-day average is normal for this strategy; reject only for concrete risks (bad news, earnings within days, "
+    "RSI above 75, broken trend, major macro event). Keep the reason to two sentences."
 )
 
 
