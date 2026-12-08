@@ -195,12 +195,15 @@ def morning_brief(analyst=None):
                 takeaway: str             # tek cümle Türkçe yorum
 
             b = analyst._call(
-                "You are a markets editor. Search the web, then write in Turkish. Be factual and brief.",
+                "You are a markets editor. You MUST call the web_search tool before answering; never write news from memory. "
+                "Only include items you found in search results from the last 24 hours. Write in Turkish. Be factual and brief.",
                 f"Today is {now:%A %d %B %Y}. List (1) up to 5 market-moving overnight/pre-market news items for US "
                 "stocks (Fed, macro data, tariffs, statements by Trump, Elon Musk, Jensen Huang or other key figures, "
                 "big company news), (2) today's US economic calendar with ET times (CPI, jobs, Fed speakers, FOMC), "
                 "and (3) a one-sentence takeaway. Write everything in Turkish.",
                 Brief, searches=3)
+            if b and not getattr(analyst, "last_searches", 0):
+                b = None                      # arama yapılmadıysa uydurma riski: Claude bölümünü ekleme
             if b:
                 if b.overnight:
                     body += "\n\n<b>Gece öne çıkanlar</b>\n" + "\n".join(f"• {html.escape(x)}" for x in b.overnight[:5])
