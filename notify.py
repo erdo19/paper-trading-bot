@@ -57,12 +57,33 @@ def send_telegram(text: str) -> bool:
     return False
 
 
-def send_rich(html: str, photo: str = "") -> bool:
-    """Kalın başlıklı (HTML) mesaj; fotoğraf varsa fotoğraflı gönderir, fotoğraf başarısızsa yazıya düşer."""
+def news_chat_id() -> str | None:
+    """Haber grubu: TELEGRAM_NEWS_CHAT_ID, yoksa botun eklendiği grup/kanal (getUpdates), önbellekte tutulur.
+    Bulunamazsa None: haberler işlem sinyallerinin geldiği sohbete GÖNDERİLMEZ."""
+    if os.environ.get("TELEGRAM_NEWS_CHAT_ID"):
+        return os.environ["TELEGRAM_NEWS_CHAT_ID"]
+    cache = "state/telegram_news_chat_id"
+    if os.path.exists(cache):
+        return open(cache).read().strip() or None
+    chat = None
+    for u in _tg("getUpdates").get("result", []):
+        for key in ("message", "channel_post", "my_chat_member", "chat_member"):
+            c = (u.get(key) or {}).get("chat") or {}
+            if c.get("type") in ("group", "supergroup", "channel"):
+                chat = str(c["id"])
+    if chat:
+        os.makedirs("state", exist_ok=True)
+        open(cache, "w").write(chat)
+    return chat
+
+
+def send_rich(html: str, photo: str = "", news: bool = False) -> bool:
+    """Kalın başlıklı (HTML) mesaj; fotoğraf varsa fotoğraflı gönderir, fotoğraf başarısızsa yazıya düşer.
+    news=True ise ayrı haber grubuna gider."""
     if not os.environ.get("TELEGRAM_BOT_TOKEN"):
         return False
     try:
-        chat = telegram_chat_id()
+        chat = news_chat_id() if news else telegram_chat_id()
     except Exception:
         return False
     if not chat:

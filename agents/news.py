@@ -120,7 +120,14 @@ class NewsAgent:
         """Bu turda okunan, daha önce gönderilmemiş haberleri Telegram'a fotoğraflı kartlar olarak yollar.
         Bir turda en fazla max_items haber; kalanlar sonraki turda gider. Ciddi olaylar öne alınır."""
         import html, json, os, time as _t
-        from notify import send_rich
+        from notify import news_chat_id, send_rich
+        try:
+            if not news_chat_id():
+                print("Haber grubu bulunamadı: Telegram'da bir grup açıp botu ekleyin ve gruba /start yazın.", flush=True)
+                return
+        except Exception as e:
+            print(f"Haber grubu alınamadı: {type(e).__name__}", flush=True)
+            return
         try:
             sent = json.load(open(sent_file))
         except (OSError, ValueError):
@@ -141,7 +148,7 @@ class NewsAgent:
             body = (f"📰 <b>{html.escape(t)}</b>\n\n"
                     f"🏷 <code>{sym}</code>{held}\n{tag}" + (f" · 🕒 {pub}" if pub else "")
                     + (f'\n\n<a href="{html.escape(url)}">Haberi oku →</a>' if url else ""))
-            if send_rich(body, img):
+            if send_rich(body, img, news=True):
                 done.append(t)
             _t.sleep(1.1)                                  # Telegram hız sınırı
         if done:
