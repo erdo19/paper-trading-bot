@@ -13,13 +13,21 @@ import time
 from dataclasses import replace
 from datetime import datetime, timezone
 
-from analyst import claude_available, review_buy
+from agents.alert import AlertAgent
+from agents.analyst import AnalystAgent
+from agents.budget import BudgetAgent
+from agents.entry import EntryAgent
+from agents.exit import ExitAgent
+from agents.news import NewsAgent
+from agents.pelosi import PelosiAgent
+from agents.scanner import ScannerAgent
+from analyst import claude_available
 from broker import PaperBroker
 from config import CONFIG
 from market import fetch_closes, market_open, sp500_symbols
 from risk import RiskManager
 from notify import notify
-from strategy import compute, market_bull, ranked_candidates, should_exit, snapshot
+from strategy import compute, ranked_candidates, snapshot
 
 
 def live_config(cfg):
@@ -48,55 +56,77 @@ def load_data(cfg, period="2y"):
     return compute(fetch_closes(syms, period))
 
 
-def step(cfg, broker, risk, ind, i, ts, use_claude=False, log=print):
-    """Bir karar turu. Canlı (kağıt) çalışma ve backtest aynı kodu kullanır."""
+class Team:
+    """Ajan ekibi. live=False iken (backtest) haber, Kongre ve Claude kullanılmaz."""
+
+    def __init__(self, cfg, risk, live: bool, use_claude: bool = False):
+        self.live = live
+        self.scanner = ScannerAgent(cfg)
+        self.entry = EntryAgent(cfg)
+        self.exit = ExitAgent(cfg, risk)
+        self.budget = BudgetAgent(cfg, risk)
+        self.alert = AlertAgent(cfg)
+        self.news = NewsAgent(cfg) if live else None
+        self.pelosi = PelosiAgent(cfg) if live else None
+        self.analyst = AnalystAgent(cfg, use_claude) if live else None
+
+
+def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
+    """Bir karar turu. Canlı (kağıt) çalışma ve backtest aynı akışı kullanır."""
+    team = team or Team(cfg, risk, live=False)
     st = broker.state
     prices = ind["close"].iloc[i]
     equity = broker.equity(prices)
     risk.new_day(st, ts.date().isoformat(), equity)
 
-    # 1) Kill switch: her şeyi sat ve dur
+    # 6) Risk ajanı: kill switch -> her şeyi sat ve dur
     if st["halted"] or risk.kill_switch_hit(st, equity):
         for sym in list(st["positions"]):
-            broker.sell(sym, float(prices[sym]), "kill switch", ts.isoformat())
+            broker.sell(sym, float(prices[sym]), "Risk ajanı: kill switch", ts.isoformat())
+        if team.live and not st.get("halt_alerted"):
+            team.alert.warn("KILL SWITCH", f"Toplam kayıp limiti aşıldı. Değer ${broker.equity(prices):.2f}. Bot durdu.")
+            st["halt_alerted"] = True
         log(f"KILL SWITCH: değer ${broker.equity(prices):.2f}. Bot durdu, manuel inceleme gerekli.")
         return
 
-    ranked = ranked_candidates(ind, i, cfg.regime_symbol)
-    rank_of = {sym: n for n, (sym, _) in enumerate(ranked)}
+    # 1) Scanner
+    candidates, bull = team.scanner.run(ind, i)
+    rank_of = {sym: n for n, (sym, _) in enumerate(candidates)}
 
-    # 2) Çıkışlar
+    # 4) Exit
     for sym in list(st["positions"]):
-        price = float(prices[sym])
-        why = risk.stop_reason(st["positions"][sym], price) or should_exit(ind, i, sym, rank_of.get(sym), cfg.keep_top)
+        why = team.exit.check(ind, i, sym, st["positions"][sym], rank_of.get(sym))
         if why:
-            pnl = broker.sell(sym, price, why, ts.isoformat())
+            price = float(prices[sym])
+            pnl = broker.sell(sym, price, f"Exit ajanı: {why}", ts.isoformat())
             log(f"SAT {sym} @ {price:.2f} ({why}) PnL ${pnl:+.2f}")
 
-    # 3) Girişler: en güçlü adaylardan boş yer kadar. Piyasa düşüşteyse daha az pozisyon.
-    cap = cfg.max_positions if market_bull(ind, i, cfg.regime_symbol) else cfg.bear_max_positions
+    # 3) Entry -> 2) News + 11) Pelosi -> 10) Analyst -> 7) Budget -> 8) Broker
+    cap = cfg.max_positions if bull else cfg.bear_max_positions
+    shortlist = team.entry.shortlist(candidates, st["positions"], cap, prices,
+                                     team.budget.max_per_trade(st, broker.equity(prices)))
     reviews = 0
-    for sym, score in ranked[: cfg.keep_top]:
+    for sym, score in shortlist:
         if len(st["positions"]) >= cap:
             break
-        if sym in st["positions"]:
-            continue
-        equity = broker.equity(prices)
-        size, why = risk.buy_size(st, equity)
-        if size == 0:
-            break
-        if cfg.whole_shares and float(prices[sym]) * (1 + cfg.limit_buffer_pct) > size:
-            continue   # 1 tam hisse bile bütçeyi aşıyor
-        reason = f"momentum {score*100:+.0f}% (sıra {rank_of[sym] + 1})"
-        if use_claude:
-            if reviews >= cfg.claude_reviews_per_run:
+        snap = snapshot(ind, i, sym)
+        if team.live:
+            if reviews >= cfg.claude_reviews_per_run + 3:
                 break
             reviews += 1
-            v = review_buy(sym, snapshot(ind, i, sym), cfg.claude_model)
-            if v.action != "BUY" or v.confidence < cfg.claude_min_confidence:
-                log(f"{sym}: Claude veto ({v.confidence:.2f}): {v.reason}")
+            news, pel = team.news.run(sym), team.pelosi.run(sym)
+            rev = team.analyst.review(sym, snap, news, pel)
+            if not rev.approve:
+                log(f"{sym}: Analyst veto ({rev.by}, güven {rev.confidence:.2f}): {rev.reason}")
                 continue
-            reason += f" + Claude ({v.confidence:.2f}): {v.reason}"
+            conf, why_a = rev.confidence, f"Analyst ({rev.by}, güven {rev.confidence:.2f}): {rev.reason}"
+        else:
+            conf, why_a = 0.7, "backtest"
+        size, why = team.budget.size(st, broker.equity(prices), conf)
+        if size == 0:
+            log(f"{sym}: Budget/Risk reddetti: {why}")
+            break
+        reason = f"Scanner: momentum {score*100:+.0f}% (sıra {rank_of[sym] + 1}) | {why_a}"
         broker.buy(sym, size, float(prices[sym]), reason, ts.isoformat())
         log(f"AL {sym} ${size:.2f} @ {float(prices[sym]):.2f} | {reason}")
 
@@ -145,7 +175,10 @@ def run_once(cfg=None):
         ind = load_data(cfg)
         use_claude = cfg.use_claude and claude_available()
         print(f"[{cfg.mode.upper()}] [{now:%Y-%m-%d %H:%M} UTC] {ind['close'].shape[1]} hisse tarandı | Claude: {'açık' if use_claude else 'kapalı'}")
-        step(cfg, broker, risk, ind, len(ind["close"]) - 1, now, use_claude)
+        team = Team(cfg, risk, live=True, use_claude=use_claude)
+        print(f"Ekip: Claude {'açık' if team.analyst.use_claude else 'kapalı (kural tabanlı analist)'} | "
+              f"Pelosi {'açık' if team.pelosi.active else 'kapalı (QUIVER_API_KEY yok)'}", flush=True)
+        step(cfg, broker, risk, ind, len(ind["close"]) - 1, now, team)
         broker.save()
         print(f"Toplam değer: ${broker.equity(ind['close'].iloc[-1]):.2f} (başlangıç ${cfg.starting_capital:.2f})", flush=True)
     finally:
