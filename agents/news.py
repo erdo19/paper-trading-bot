@@ -29,6 +29,31 @@ def _title(item: dict) -> str:
     return c.get("title") or item.get("title") or ""
 
 
+def _url(item: dict) -> str:
+    c = item.get("content") or {}
+    for k in ("canonicalUrl", "clickThroughUrl"):
+        if isinstance(c.get(k), dict) and c[k].get("url"):
+            return c[k]["url"]
+    return item.get("link") or ""
+
+
+def _image(item: dict) -> str:
+    """Haberin küçük resmi (Yahoo thumbnail); en büyük çözünürlüğü seçer."""
+    c = item.get("content") or {}
+    th = c.get("thumbnail") or item.get("thumbnail") or {}
+    res = th.get("resolutions") or []
+    if res:
+        best = max(res, key=lambda r: (r.get("width") or 0))
+        return best.get("url") or ""
+    return th.get("originalUrl") or ""
+
+
+def _when(item: dict) -> str:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.fromtimestamp(_ts(item), ZoneInfo("America/Toronto")).strftime("%d.%m %H:%M")
+
+
 def _ts(item: dict) -> float:
     c = item.get("content") or {}
     if item.get("providerPublishTime"):
@@ -45,6 +70,9 @@ def _ts(item: dict) -> float:
 class NewsAgent:
     def __init__(self, cfg):
         self.cfg = cfg
+        self.seen = {}           # bu turda okunan başlıklar: başlık -> (hisse, link, resim, saat)
+        self.held = set()        # elimizdeki hisseler (mesajda işaretlenir)
+
 
     def headlines(self, sym: str, hours: int = 48, limit: int = 8) -> list[str]:
         try:
@@ -52,7 +80,10 @@ class NewsAgent:
         except Exception:
             return []
         cutoff = time.time() - hours * 3600
-        return [t for t in (_title(x) for x in items if _ts(x) >= cutoff) if t][:limit]
+        fresh = [x for x in items if _ts(x) >= cutoff and _title(x)][:limit]
+        for x in fresh:
+            self.seen.setdefault(_title(x), (sym, _url(x), _image(x), _when(x)))
+        return [_title(x) for x in fresh]
 
     @staticmethod
     def sentiment(titles: list[str]) -> float:
@@ -84,3 +115,36 @@ class NewsAgent:
         if len(titles) >= 2 and score <= -0.6:
             return f"olumsuz haber akışı (puan {score:+.2f}): \"{titles[0][:120]}\""
         return None
+
+    def telegram_digest(self, sent_file: str = "state/news_sent.json", max_items: int = 8):
+        """Bu turda okunan, daha önce gönderilmemiş haberleri Telegram'a fotoğraflı kartlar olarak yollar.
+        Bir turda en fazla max_items haber; kalanlar sonraki turda gider. Ciddi olaylar öne alınır."""
+        import html, json, os, time as _t
+        from notify import send_rich
+        try:
+            sent = json.load(open(sent_file))
+        except (OSError, ValueError):
+            sent = []
+        new = [(t, *v) for t, v in self.seen.items() if t not in sent]
+        if not new:
+            return
+        def order(x):
+            return (0 if self.red_flags([x[0]]) else 1, x[1])
+        done = []
+        for t, sym, url, img, pub in sorted(new, key=order)[:max_items]:
+            sc = self.sentiment([t])
+            if self.red_flags([t]):
+                tag = "🚩 CİDDİ OLAY"
+            else:
+                tag = "🟢 Olumlu" if sc > 0 else "🔴 Olumsuz" if sc < 0 else "⚪ Nötr"
+            held = " · 📌 elimizde" if sym in self.held else ""
+            body = (f"📰 <b>{html.escape(t)}</b>\n\n"
+                    f"🏷 <code>{sym}</code>{held}\n{tag}" + (f" · 🕒 {pub}" if pub else "")
+                    + (f'\n\n<a href="{html.escape(url)}">Haberi oku →</a>' if url else ""))
+            if send_rich(body, img):
+                done.append(t)
+            _t.sleep(1.1)                                  # Telegram hız sınırı
+        if done:
+            sent = (sent + done)[-1000:]
+            os.makedirs(os.path.dirname(sent_file), exist_ok=True)
+            json.dump(sent, open(sent_file, "w"))

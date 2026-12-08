@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -50,6 +51,33 @@ def send_telegram(text: str) -> bool:
     for attempt in range(3):                      # geçici ağ hatalarına karşı 3 deneme
         try:
             return bool(_tg("sendMessage", chat_id=chat, text=text).get("ok"))
+        except Exception as e:
+            print(f"Telegram gönderilemedi ({attempt + 1}/3): {type(e).__name__}", flush=True)
+            time.sleep(3)
+    return False
+
+
+def send_rich(html: str, photo: str = "") -> bool:
+    """Kalın başlıklı (HTML) mesaj; fotoğraf varsa fotoğraflı gönderir, fotoğraf başarısızsa yazıya düşer."""
+    if not os.environ.get("TELEGRAM_BOT_TOKEN"):
+        return False
+    try:
+        chat = telegram_chat_id()
+    except Exception:
+        return False
+    if not chat:
+        return False
+    import time
+    for attempt in range(3):
+        try:
+            if photo:
+                try:
+                    if _tg("sendPhoto", chat_id=chat, photo=photo, caption=html[:1024], parse_mode="HTML").get("ok"):
+                        return True
+                except urllib.error.HTTPError:
+                    pass                              # resim alınamadı -> yazı olarak gönder
+            return bool(_tg("sendMessage", chat_id=chat, text=html[:4096], parse_mode="HTML",
+                            disable_web_page_preview="true").get("ok"))
         except Exception as e:
             print(f"Telegram gönderilemedi ({attempt + 1}/3): {type(e).__name__}", flush=True)
             time.sleep(3)

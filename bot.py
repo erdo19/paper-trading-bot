@@ -225,8 +225,13 @@ def run_once(cfg=None):
         print(f"[{cfg.mode.upper()}] [{now:%Y-%m-%d %H:%M} UTC] {ind['close'].shape[1]} hisse tarandı | Claude: {'açık' if use_claude else 'kapalı'}")
         team = Team(cfg, risk, live=True, use_claude=use_claude)
         print(f"Ekip: Analyst {'Claude (' + cfg.claude_model + ')' if team.analyst.use_claude else 'kural tabanlı (Claude anahtarı yok)'}", flush=True)
+        team.news.held = set(broker.state["positions"])
         step(cfg, broker, risk, ind, len(ind["close"]) - 1, now, team)
         broker.save()
+        try:
+            team.news.telegram_digest()
+        except Exception as e:
+            print(f"Haber özeti gönderilemedi: {type(e).__name__}: {e}", flush=True)
         print(f"Toplam değer: ${broker.equity(ind['close'].iloc[-1]):.2f} (başlangıç ${cfg.starting_capital:.2f})", flush=True)
     finally:
         if hasattr(broker, "close"):
@@ -323,5 +328,17 @@ if __name__ == "__main__":
             from notify import send_telegram
             send_telegram(f"🧪 Claude analist testi ({cfg.claude_model})\n{sym}: {'AL' if r.approve else 'ALMA'}, "
                           f"güven {r.confidence:.2f}\n{r.reason}\n(İşlem yapılmadı)")
-        {"once": run_once, "claude": claude_test, "backtest": backtest, "status": status, "scan": scan,
+        def news_now():
+            """Elimizdeki hisseler + en güçlü 5 adayın haberlerini Telegram'a gönderir (işlem yapmaz)."""
+            cfg = CONFIG
+            ind = load_data(cfg)
+            team = Team(cfg, RiskManager(cfg), live=True)
+            held = list(PaperBroker(cfg).state["positions"])
+            team.news.held = set(held)
+            cands, _ = team.scanner.run(ind, len(ind["close"]) - 1)
+            for sym in held + [s for s, _ in cands[:5] if s not in held]:
+                team.news.run(sym)
+            print(f"{len(team.news.seen)} başlık okundu", flush=True)
+            team.news.telegram_digest()
+        {"once": run_once, "claude": claude_test, "news": news_now, "backtest": backtest, "status": status, "scan": scan,
          "telegram": telegram_test, "demo": demo}.get(cmd, lambda: print(__doc__))()
