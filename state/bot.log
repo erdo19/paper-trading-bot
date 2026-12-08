@@ -97,3 +97,21 @@ Toplam değer: $299.62 (başlangıç $300.00)
 Ekip: Analyst Claude (claude-sonnet-5-5)
 Regime: savunma (SPY 200g ort. altında, VIX 21.6) -> en fazla 2 pozisyon
 Toplam değer: $299.55 (başlangıç $300.00)
+[PAPER] [2026-12-08 20:51 UTC] 501 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: savunma (SPY 200g ort. altında, VIX 21.7) -> en fazla 2 pozisyon
+🔔 🔴 SATIŞ MRNA (kağıt): Tarih: 08.12.2026 15:51:22 (Toronto)
+Adet: 0.2130
+Fiyat: $254.95
+Tutar: $53.96
+Kâr/Zarar: $+0.38
+Neden: Exit ajanı: momentum sıralaması düştü (ilk 25 dışında)
+SAT MRNA @ 255.08 (Exit ajanı: momentum sıralaması düştü (ilk 25 dışında)) PnL $+0.38
+Claude maliyeti $0.013 (bugün $0.03, toplam $0.03)
+SN: Analyst veto (claude, güven 0.60): The technicals are strong (price above the 50- and 200-day SMAs, momentum high), but the price is about 20% above the 50-day SMA and RSI is 65.6. That is extended for a swing entry. I did not verify news on SN (SharkNinja) earnings dates or on the macro backdrop, and the only headline is a generic value comparison, so with no confirming catalyst and no insider buying, caution is warranted.
+Claude maliyeti $0.013 (bugün $0.04, toplam $0.04)
+PTC: Analyst veto (claude, güven 0.50): The technical setup is strong: price is above the 50-day and 200-day averages, RSI is 60, and momentum is high. I didn't search for news from the last 48 hours, and there are no recent headlines or insider buying, so I can't check earnings dates or macro risks and am choosing HOLD.
+Claude maliyeti $0.014 (bugün $0.05, toplam $0.05)
+ACN: Analyst veto (claude, güven 0.60): The technicals are strong (price above the 50- and 200-day SMAs, high momentum, recent insider buying), but RSI is 64 and the price is well extended above the 50-day SMA. Recent headlines are mixed, including a drop versus the broader market and an Americas CEO departure. I did not verify earnings dates or macro events, so with a cautious mandate and a small account I would wait for a pullback or clearer confirmation.
+MTD: Sector ajanı reddetti: Health Care sektöründe zaten CRL var (limit 1)
+Toplam değer: $300.03 (başlangıç $300.00)
