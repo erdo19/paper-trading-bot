@@ -1,7 +1,13 @@
 {
- "total": 0.0707,
+ "total": 0.1356,
  "days": {
-  "2026-12-08": 0.0707
+  "2026-12-08": 0.1356
  },
- "cache": {}
+ "cache": {
+  "2026-12-08:CRL": {
+   "ok": true,
+   "conf": 0.62,
+   "reason": "The next earnings report is about Nov 4, 2026, so there is no near-term earnings risk. The $1B convertible note offering is mild dilution and financing news rather than a concrete red flag, and the trend is intact (close above the 50-day and 200-day averages, RSI 53.8). Insider selling is a minor concern."
+  }
+ }
 }
