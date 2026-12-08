@@ -229,6 +229,7 @@ def run_once(cfg=None):
         step(cfg, broker, risk, ind, len(ind["close"]) - 1, now, team)
         broker.save()
         try:
+            team.news.market_movers()
             team.news.telegram_digest()
         except Exception as e:
             print(f"Haber özeti gönderilemedi: {type(e).__name__}: {e}", flush=True)
@@ -338,6 +339,7 @@ if __name__ == "__main__":
             cands, _ = team.scanner.run(ind, len(ind["close"]) - 1)
             for sym in held + [s for s, _ in cands[:5] if s not in held]:
                 team.news.run(sym)
+            team.news.market_movers()
             print(f"{len(team.news.seen)} başlık okundu", flush=True)
             team.news.telegram_digest()
         {"once": run_once, "claude": claude_test, "news": news_now, "backtest": backtest, "status": status, "scan": scan,

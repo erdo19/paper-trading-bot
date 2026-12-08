@@ -67,6 +67,20 @@ def _ts(item: dict) -> float:
     return time.time()
 
 
+# Piyasayı hareket ettiren kişiler ve konular: (etiket, Yahoo arama sorgusu, başlıkta geçmesi gereken kelimeler)
+MOVERS = [
+    ("👤 Jensen Huang", "Jensen Huang Nvidia", ["huang", "nvidia"]),
+    ("👤 Elon Musk", "Elon Musk", ["musk"]),
+    ("👤 Trump", "Trump stocks tariffs", ["trump"]),
+    ("🏦 Fed / Powell", "Federal Reserve Powell rates", ["fed", "powell", "rate cut", "rate hike", "fomc"]),
+    ("📊 Ekonomi", "inflation CPI jobs report", ["cpi", "inflation", "jobs report", "payrolls", "gdp", "recession"]),
+    ("🌐 Gümrük / Ticaret", "tariffs trade war", ["tariff", "trade war", "trade deal", "export ban"]),
+    ("👤 Büyük teknoloji CEO'ları", "Zuckerberg OR Altman OR Tim Cook OR Satya Nadella",
+     ["zuckerberg", "altman", "tim cook", "nadella", "pichai", "bezos", "jassy"]),
+    ("📈 Piyasa geneli", "stock market today S&P 500", ["s&p", "dow", "nasdaq", "stocks", "wall street"]),
+]
+
+
 class NewsAgent:
     def __init__(self, cfg):
         self.cfg = cfg
@@ -116,7 +130,25 @@ class NewsAgent:
             return f"olumsuz haber akışı (puan {score:+.2f}): \"{titles[0][:120]}\""
         return None
 
-    def telegram_digest(self, sent_file: str = "state/news_sent.json", max_items: int = 8):
+    def market_movers(self, hours: int = 12, per_topic: int = 3):
+        """Kişi/konu haberlerini Yahoo aramasından toplar (ücretsiz, anahtar gerekmez)."""
+        cutoff = time.time() - hours * 3600
+        for label, query, must in MOVERS:
+            try:
+                items = yf.Search(query, news_count=10).news or []
+            except Exception:
+                continue
+            got = 0
+            for x in items:
+                t = _title(x)
+                if not t or _ts(x) < cutoff or not any(re.search(r"\b" + re.escape(m) + r"\b", t.lower()) for m in must):
+                    continue
+                self.seen.setdefault(t, (label, _url(x), _image(x), _when(x)))
+                got += 1
+                if got >= per_topic:
+                    break
+
+    def telegram_digest(self, sent_file: str = "state/news_sent.json", max_items: int = 10):
         """Bu turda okunan, daha önce gönderilmemiş haberleri Telegram'a fotoğraflı kartlar olarak yollar.
         Bir turda en fazla max_items haber; kalanlar sonraki turda gider. Ciddi olaylar öne alınır."""
         import html, json, os, time as _t
@@ -135,8 +167,12 @@ class NewsAgent:
         new = [(t, *v) for t, v in self.seen.items() if t not in sent]
         if not new:
             return
-        def order(x):
-            return (0 if self.red_flags([x[0]]) else 1, x[1])
+        def order(x):     # önce ciddi olaylar, sonra elimizdekiler, sonra kişi/piyasa haberleri, sonra adaylar
+            if self.red_flags([x[0]]):
+                return (0, x[1])
+            if x[1] in self.held:
+                return (1, x[1])
+            return (2 if not x[1].replace(".", "").replace("-", "").isalnum() else 3, x[1])
         done = []
         for t, sym, url, img, pub in sorted(new, key=order)[:max_items]:
             sc = self.sentiment([t])
@@ -145,8 +181,9 @@ class NewsAgent:
             else:
                 tag = "🟢 Olumlu" if sc > 0 else "🔴 Olumsuz" if sc < 0 else "⚪ Nötr"
             held = " · 📌 elimizde" if sym in self.held else ""
+            who = f"<b>{sym}</b>" if not sym.replace(".", "").replace("-", "").isalnum() else f"🏷 <code>{sym}</code>"
             body = (f"📰 <b>{html.escape(t)}</b>\n\n"
-                    f"🏷 <code>{sym}</code>{held}\n{tag}" + (f" · 🕒 {pub}" if pub else "")
+                    f"{who}{held}\n{tag}" + (f" · 🕒 {pub}" if pub else "")
                     + (f'\n\n<a href="{html.escape(url)}">Haberi oku →</a>' if url else ""))
             if send_rich(body, img, news=True):
                 done.append(t)
