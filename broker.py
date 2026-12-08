@@ -60,9 +60,13 @@ class PaperBroker:
                         f"{qty:.6f}", f"{price:.2f}", f"{fee:.4f}", f"{value:.2f}",
                         "" if pnl is None else f"{pnl:.2f}", reason])
         if not self.cfg.state_file.startswith("state/backtest"):
-            pnl_txt = "" if pnl is None else f" | K/Z ${pnl:+.2f}"
-            notify(f"{'AL' if side == 'BUY' else 'SAT'} {pair}",
-                   f"{qty:.4f} adet @ ${price:.2f} = ${value:.2f}{pnl_txt} | {reason[:80]}")
+            from zoneinfo import ZoneInfo
+            when = datetime.now(ZoneInfo("America/Toronto")).strftime("%d.%m.%Y %H:%M")
+            lines = [f"Tarih: {when} (Toronto)", f"Adet: {qty:.4f}", f"Fiyat: ${price:.2f}", f"Tutar: ${value:.2f}"]
+            if pnl is not None:
+                lines.append(f"Kâr/Zarar: ${pnl:+.2f}")
+            lines.append(f"Neden: {reason[:120]}")
+            notify(f"{'🟢 ALIM' if side == 'BUY' else '🔴 SATIŞ'} {pair} (kağıt)", "\n".join(lines))
 
 
 class LiveBroker:

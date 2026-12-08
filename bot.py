@@ -213,4 +213,9 @@ if __name__ == "__main__":
                 print(f"Hata: {e}; bir sonraki turda tekrar denenecek.", flush=True)
             time.sleep(CONFIG.check_minutes * 60)
     else:
-        {"once": run_once, "backtest": backtest, "status": status, "scan": scan}.get(cmd, lambda: print(__doc__))()
+        def telegram_test():
+            from notify import send_telegram
+            ok = send_telegram("✅ Bot bağlantısı çalışıyor. Her alım ve satımda buraya mesaj gelecek.")
+            print("Telegram testi:", "gönderildi" if ok else "GÖNDERİLEMEDİ")
+        {"once": run_once, "backtest": backtest, "status": status, "scan": scan,
+         "telegram": telegram_test}.get(cmd, lambda: print(__doc__))()

@@ -1,25 +1,55 @@
-"""İşlem bildirimleri: Mac bildirimi (her zaman) + isteğe bağlı telefon bildirimi (NTFY_TOPIC)."""
+"""İşlem bildirimleri: Telegram (TELEGRAM_BOT_TOKEN varsa) + Mac bildirimi (Mac'te çalışırken)."""
+import json
 import os
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
+
+TG_API = "https://api.telegram.org/bot{token}/{method}"
+
+
+def _tg(method: str, **params) -> dict:
+    token = os.environ["TELEGRAM_BOT_TOKEN"]
+    data = urllib.parse.urlencode(params).encode()
+    with urllib.request.urlopen(TG_API.format(token=token, method=method), data=data, timeout=15) as r:
+        return json.load(r)
+
+
+def telegram_chat_id() -> str | None:
+    """TELEGRAM_CHAT_ID yoksa, bota en son yazılan mesajın sohbetini kullanır."""
+    if os.environ.get("TELEGRAM_CHAT_ID"):
+        return os.environ["TELEGRAM_CHAT_ID"]
+    updates = _tg("getUpdates").get("result", [])
+    for u in reversed(updates):
+        msg = u.get("message") or u.get("edited_message") or {}
+        if msg.get("chat", {}).get("id"):
+            return str(msg["chat"]["id"])
+    return None
+
+
+def send_telegram(text: str) -> bool:
+    if not os.environ.get("TELEGRAM_BOT_TOKEN"):
+        return False
+    try:
+        chat = telegram_chat_id()
+        if not chat:
+            print("Telegram: sohbet bulunamadı. Önce Telegram'da bota /start yazın.", flush=True)
+            return False
+        return bool(_tg("sendMessage", chat_id=chat, text=text).get("ok"))
+    except Exception as e:
+        print(f"Telegram gönderilemedi: {type(e).__name__}", flush=True)
+        return False
 
 
 def notify(title: str, message: str):
     print(f"🔔 {title}: {message}", flush=True)
+    send_telegram(f"{title}\n{message}")
     if sys.platform == "darwin":
         safe = lambda s: s.replace("\\", "").replace('"', "'")
         try:
             subprocess.run(["osascript", "-e",
                             f'display notification "{safe(message)}" with title "{safe(title)}" sound name "Glass"'],
                            timeout=10, check=False)
-        except Exception:
-            pass
-    topic = os.environ.get("NTFY_TOPIC")
-    if topic:
-        try:
-            req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=message.encode(),
-                                         headers={"Title": title.encode("ascii", "ignore").decode()})
-            urllib.request.urlopen(req, timeout=10)
         except Exception:
             pass
