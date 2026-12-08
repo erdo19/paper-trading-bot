@@ -71,3 +71,10 @@ Neden: Scanner: momentum +78% (sıra 2) | Analyst (kural, güven 0.85): momentum
 Telegram gönderilemedi: URLError
 AL CRL $53.51 @ 341.94 | Scanner: momentum +78% (sıra 2) | Analyst (kural, güven 0.85): momentum +78%, haber duygusu +1.00
 Toplam değer: $299.25 (başlangıç $300.00)
+
+1 Failed download:
+['ON']: OperationalError('database is locked')
+[PAPER] [2026-12-08 18:07 UTC] 500 hisse tarandı | Claude: kapalı
+Ekip: Analyst kural tabanlı (Claude anahtarı yok)
+Regime: savunma (SPY 200g ort. altında, VIX 22.0) -> en fazla 2 pozisyon
+Toplam değer: $299.21 (başlangıç $300.00)
