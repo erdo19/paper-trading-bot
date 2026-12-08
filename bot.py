@@ -11,7 +11,7 @@ import os
 import sys
 import time
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from agents.alert import AlertAgent
 from agents.analyst import AnalystAgent
@@ -115,6 +115,14 @@ def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
         if why:
             close(sym, f"Exit ajanı: {why}")
 
+    # News nöbeti: elimizdeki hisselerde kötü haber varsa çık (her turda, sadece tutulan hisseler)
+    if team.live:
+        for sym in list(st["positions"]):
+            why = team.news.watch(sym)
+            if why:
+                close(sym, f"News ajanı: {why}")
+                st.setdefault("news_block", {})[sym] = ts.date().isoformat()
+
     # Giriş zinciri: Scanner/Entry -> Sector -> Earnings -> News + Insider -> Analyst -> Risk/Budget -> Broker
     cap = regime["cap"]
     shortlist = team.entry.shortlist(candidates, st["positions"], cap, prices,
@@ -123,6 +131,10 @@ def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
     for sym, score in shortlist:
         if len(st["positions"]) >= cap:
             break
+        blocked = st.get("news_block", {}).get(sym)
+        if blocked and (ts.date() - date.fromisoformat(blocked)).days < 5:
+            log(f"{sym}: News ajanı reddetti: {blocked} tarihinde kötü haberle satıldı (5 gün bekleme)")
+            continue
         snap = snapshot(ind, i, sym)
         signals = {"opened_at": ts.isoformat(), "regime": regime["mode"], "momentum": round(score, 4)}
         if team.live:

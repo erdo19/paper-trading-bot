@@ -25,7 +25,7 @@ Her saat çalışan ucuz ajanlar: Regime, Scanner, Exit, Risk, Journal. Pahalı/
 | Entry + Budget | Kısa liste ve pozisyon büyüklüğü (ücretsiz hesap adımları) | alım varsa |
 | Sector | Aynı sektörde yığılmayı engeller | kısa liste |
 | Earnings | Bilançoya 3 gün kala almaz | kısa liste |
-| News | Yahoo başlıkları + duygu puanı | kısa liste |
+| News | Yahoo başlıkları, duygu puanı, ciddi olay taraması; eldeki hisselerde kötü haberde satış | kısa liste + eldeki hisseler, her tur |
 | Insider | Son 90 günde şirket içi alımlar (SEC Form 4, ücretsiz) | kısa liste |
 | Analyst | Onay/veto (Claude ya da kural) — `ANTHROPIC_API_KEY` isteğe bağlı | kısa liste |
 | Broker / Alert | Kağıt işlem + Telegram | işlemde |

@@ -25,6 +25,8 @@ class AnalystAgent:
         if snap["rsi"] > 72:
             conf -= 0.1
         conf = max(0.0, min(1.0, conf))
+        if news.get("red_flags"):
+            return Review(False, 0.0, f"ciddi haber: {news['red_flags'][0][:120]}", "kural")
         if s <= -0.3:
             return Review(False, conf, f"haberler olumsuz (duygu {s:+.2f})", "kural")
         bits = [f"momentum {snap['mom']*100:+.0f}%", f"haber duygusu {s:+.2f}"]
@@ -41,6 +43,7 @@ class AnalystAgent:
             + "\nRecent headlines (Yahoo Finance, last 48h):\n"
             + ("\n".join(f"- {t}" for t in news.get("titles", [])) or "- none")
             + f"\nHeadline sentiment score: {news.get('sentiment', 0):+.2f}"
+            + (f"\nRed-flag headlines: {news['red_flags']}" if news.get("red_flags") else "")
             + (f"\nCompany insiders bought shares in the last 90 days: {insider['buys']} purchases, ${insider['value']:,.0f}"
                if insider.get("buys") else "\nNo insider purchases in the last 90 days.")
             + "\nThe momentum scanner ranks it among the strongest S&P 500 stocks. Should the bot buy now?"
