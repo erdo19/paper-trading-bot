@@ -50,6 +50,7 @@ def send_telegram(text: str) -> bool:
 
 
 def notify(title: str, message: str):
+    title = os.environ.get("NOTIFY_PREFIX", "") + title
     print(f"🔔 {title}: {message}", flush=True)
     send_telegram(f"{title}\n{message}")
     if sys.platform == "darwin":

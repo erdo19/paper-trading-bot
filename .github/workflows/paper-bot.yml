@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       command:
-        description: "once | scan | status | backtest | telegram"
+        description: "once | scan | status | backtest | telegram | demo"
         default: "once"
 
 permissions:

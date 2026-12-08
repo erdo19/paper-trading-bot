@@ -217,5 +217,14 @@ if __name__ == "__main__":
             from notify import send_telegram
             ok = send_telegram("✅ Bot bağlantısı çalışıyor. Her alım ve satımda buraya mesaj gelecek.")
             print("Telegram testi:", "gönderildi" if ok else "GÖNDERİLEMEDİ")
+        def demo():
+            """Bakiyeye ve trades.csv'ye dokunmadan örnek NVDA alım/satım mesajı gönderir."""
+            from market import fetch_closes
+            os.environ["NOTIFY_PREFIX"] = "🧪 TEST — "
+            price = float(fetch_closes(["NVDA"], "5d").iloc[-1, 0])
+            cfg = replace(CONFIG, state_file="/tmp/demo_state.json", log_file="/tmp/demo_trades.csv")
+            b = PaperBroker(cfg)
+            b.buy("NVDA", 57.0, price, "Örnek mesaj, gerçek işlem değil")
+            b.sell("NVDA", price * 1.03, "Örnek mesaj, gerçek işlem değil")
         {"once": run_once, "backtest": backtest, "status": status, "scan": scan,
-         "telegram": telegram_test}.get(cmd, lambda: print(__doc__))()
+         "telegram": telegram_test, "demo": demo}.get(cmd, lambda: print(__doc__))()
