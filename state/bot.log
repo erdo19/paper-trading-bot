@@ -55,3 +55,19 @@ Toplam değer: $299.24 (başlangıç $300.00)
 Toplam değer: $299.58 (başlangıç $300.00)
 [PAPER] [2026-12-08 17:32 UTC] 500 hisse tarandı | Claude: kapalı
 Toplam değer: $299.02 (başlangıç $300.00)
+[PAPER] [2026-12-08 18:02 UTC] 500 hisse tarandı | Claude: kapalı
+Ekip: Claude kapalı (kural tabanlı analist) | Pelosi kapalı (QUIVER_API_KEY yok)
+🔔 🟢 ALIM MRNA (kağıt): Tarih: 08.12.2026 13:02:39 (Toronto)
+Adet: 0.2130
+Fiyat: $249.87
+Tutar: $53.58
+Neden: Scanner: momentum +433% (sıra 1) | Analyst (kural, güven 0.85): momentum +433%, haber duygusu +1.00
+AL MRNA $53.58 @ 249.75 | Scanner: momentum +433% (sıra 1) | Analyst (kural, güven 0.85): momentum +433%, haber duygusu +1.00
+🔔 🟢 ALIM CRL (kağıt): Tarih: 08.12.2026 13:02:39 (Toronto)
+Adet: 0.1554
+Fiyat: $342.11
+Tutar: $53.51
+Neden: Scanner: momentum +78% (sıra 2) | Analyst (kural, güven 0.85): momentum +78%, haber duygusu +1.00
+Telegram gönderilemedi: URLError
+AL CRL $53.51 @ 341.94 | Scanner: momentum +78% (sıra 2) | Analyst (kural, güven 0.85): momentum +78%, haber duygusu +1.00
+Toplam değer: $299.25 (başlangıç $300.00)
