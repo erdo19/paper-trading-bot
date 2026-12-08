@@ -43,10 +43,17 @@ def send_telegram(text: str) -> bool:
         if not chat:
             print("Telegram: sohbet bulunamadı. Önce Telegram'da bota /start yazın.", flush=True)
             return False
-        return bool(_tg("sendMessage", chat_id=chat, text=text).get("ok"))
     except Exception as e:
-        print(f"Telegram gönderilemedi: {type(e).__name__}", flush=True)
+        print(f"Telegram sohbeti alınamadı: {type(e).__name__}", flush=True)
         return False
+    import time
+    for attempt in range(3):                      # geçici ağ hatalarına karşı 3 deneme
+        try:
+            return bool(_tg("sendMessage", chat_id=chat, text=text).get("ok"))
+        except Exception as e:
+            print(f"Telegram gönderilemedi ({attempt + 1}/3): {type(e).__name__}", flush=True)
+            time.sleep(3)
+    return False
 
 
 def notify(title: str, message: str):
