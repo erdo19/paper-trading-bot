@@ -9,8 +9,8 @@ from typing import Literal
 from pydantic import BaseModel
 
 SYSTEM = (
-    "You are a cautious US-stock swing-trading analyst reviewing a signal for a tiny "
-    "$100 paper-trading account. Search the web for news from the last 48 hours "
+    "You are a cautious US-stock swing-trading analyst reviewing a signal for a small "
+    "$300 paper-trading account. Search the web for news from the last 48 hours "
     "about the company and the overall US market (earnings dates, guidance, Fed/macro events, sector news). "
     "Approve a BUY only if the technical setup and the news both support it. "
     "When in doubt, choose HOLD. Keep the reason to two sentences."

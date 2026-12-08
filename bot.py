@@ -120,6 +120,10 @@ def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
         for sym in list(st["positions"]):
             why = team.news.watch(sym)
             if why:
+                sell, why = team.analyst.confirm_exit(sym, why, team.news.headlines(sym, hours=24))
+                if not sell:
+                    log(f"{sym}: News uyarısı, Analyst tut dedi: {why}")
+                    continue
                 close(sym, f"News ajanı: {why}")
                 st.setdefault("news_block", {})[sym] = ts.date().isoformat()
 
@@ -220,7 +224,7 @@ def run_once(cfg=None):
         use_claude = cfg.use_claude and claude_available()
         print(f"[{cfg.mode.upper()}] [{now:%Y-%m-%d %H:%M} UTC] {ind['close'].shape[1]} hisse tarandı | Claude: {'açık' if use_claude else 'kapalı'}")
         team = Team(cfg, risk, live=True, use_claude=use_claude)
-        print(f"Ekip: Analyst {'Claude' if team.analyst.use_claude else 'kural tabanlı (Claude anahtarı yok)'}", flush=True)
+        print(f"Ekip: Analyst {'Claude (' + cfg.claude_model + ')' if team.analyst.use_claude else 'kural tabanlı (Claude anahtarı yok)'}", flush=True)
         step(cfg, broker, risk, ind, len(ind["close"]) - 1, now, team)
         broker.save()
         print(f"Toplam değer: ${broker.equity(ind['close'].iloc[-1]):.2f} (başlangıç ${cfg.starting_capital:.2f})", flush=True)
@@ -303,5 +307,21 @@ if __name__ == "__main__":
             b = PaperBroker(cfg)
             b.buy(sym, 57.0, price, "Örnek mesaj, gerçek işlem değil")
             b.sell(sym, price * 0.98, "Örnek mesaj, gerçek işlem değil")
-        {"once": run_once, "backtest": backtest, "status": status, "scan": scan,
+        def claude_test():
+            """Claude analistini en güçlü adayla bir kez dener (işlem yapmaz)."""
+            cfg = CONFIG
+            ind = load_data(cfg)
+            i = len(ind["close"]) - 1
+            team = Team(cfg, RiskManager(cfg), live=True, use_claude=True)
+            print("Claude açık mı:", team.analyst.use_claude, "| model:", cfg.claude_model)
+            cands, _ = team.scanner.run(ind, i)
+            sym = cands[0][0]
+            news, ins = team.news.run(sym), team.insider.run(sym)
+            print(f"{sym} başlıklar: {news['titles'][:3]} | duygu {news['sentiment']:+.2f} | insider {ins['buys']}")
+            r = team.analyst.review(sym, snapshot(ind, i, sym), news, ins)
+            print(f"Karar ({r.by}): {'AL' if r.approve else 'ALMA'}, güven {r.confidence:.2f} — {r.reason}")
+            from notify import send_telegram
+            send_telegram(f"🧪 Claude analist testi ({cfg.claude_model})\n{sym}: {'AL' if r.approve else 'ALMA'}, "
+                          f"güven {r.confidence:.2f}\n{r.reason}\n(İşlem yapılmadı)")
+        {"once": run_once, "claude": claude_test, "backtest": backtest, "status": status, "scan": scan,
          "telegram": telegram_test, "demo": demo}.get(cmd, lambda: print(__doc__))()

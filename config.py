@@ -32,9 +32,11 @@ class Config:
 
     # --- Claude analizi ---
     use_claude: bool = True                  # ANTHROPIC_API_KEY yoksa otomatik kapanır
-    claude_model: str = "claude-opus-5-5"
+    claude_model: str = "claude-sonnet-5-5"   # $5 kredi için ucuz ve yeterli
     claude_min_confidence: float = 0.6
     claude_reviews_per_run: int = 3          # tur başına en fazla 3 aday incelenir (maliyet)
+    claude_daily_budget: float = 0.40        # günlük Claude harcama sınırı ($)
+    claude_total_budget: float = 4.00        # toplam sınır ($5 kredinin altında)
 
     # --- Canlı (IBKR) ---
     ibkr_port: int = 4001                    # IB Gateway canlı portu
