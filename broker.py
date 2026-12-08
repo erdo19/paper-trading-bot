@@ -61,7 +61,7 @@ class PaperBroker:
                         "" if pnl is None else f"{pnl:.2f}", reason])
         if not self.cfg.state_file.startswith("state/backtest"):
             from zoneinfo import ZoneInfo
-            when = datetime.now(ZoneInfo("America/Toronto")).strftime("%d.%m.%Y %H:%M")
+            when = datetime.now(ZoneInfo("America/Toronto")).strftime("%d.%m.%Y %H:%M:%S")
             lines = [f"Tarih: {when} (Toronto)", f"Adet: {qty:.4f}", f"Fiyat: ${price:.2f}", f"Tutar: ${value:.2f}"]
             if pnl is not None:
                 lines.append(f"Kâr/Zarar: ${pnl:+.2f}")
