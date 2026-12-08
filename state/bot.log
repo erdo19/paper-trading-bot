@@ -90,3 +90,10 @@ Karar (claude): ALMA, güven 0.70 — The trend is strong (price well above the 
 Ekip: Analyst Claude (claude-sonnet-5-5)
 Regime: savunma (SPY 200g ort. altında, VIX 21.8) -> en fazla 2 pozisyon
 Toplam değer: $299.62 (başlangıç $300.00)
+
+1 Failed download:
+['CMS']: OperationalError('database is locked')
+[PAPER] [2026-12-08 19:40 UTC] 500 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: savunma (SPY 200g ort. altında, VIX 21.6) -> en fazla 2 pozisyon
+Toplam değer: $299.55 (başlangıç $300.00)
