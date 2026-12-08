@@ -14,6 +14,7 @@ import yfinance as yf
 NY = ZoneInfo("America/New_York")
 SP500_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
 SP500_CACHE = "state/sp500.txt"
+SECTOR_CACHE = "state/sp500_sectors.json"
 
 
 def sp500_symbols() -> list[str]:
@@ -26,9 +27,30 @@ def sp500_symbols() -> list[str]:
     table = pd.read_html(io.StringIO(html))[0]
     syms = sorted(s.replace(".", "-") for s in table["Symbol"])   # BRK.B -> BRK-B (Yahoo)
     os.makedirs("state", exist_ok=True)
+    if "GICS Sector" in table:
+        import json
+        with open(SECTOR_CACHE, "w") as f:
+            json.dump({s.replace(".", "-"): sec for s, sec in zip(table["Symbol"], table["GICS Sector"])}, f)
     with open(SP500_CACHE, "w") as f:
         f.write("\n".join(syms))
     return syms
+
+
+def sector_map() -> dict[str, str]:
+    """{hisse: GICS sektörü}. Yoksa S&P 500 listesini yeniden çeker."""
+    import json
+    if not os.path.exists(SECTOR_CACHE):
+        if os.path.exists(SP500_CACHE):
+            os.remove(SP500_CACHE)          # önbelleği tazele ki sektörler de yazılsın
+        try:
+            sp500_symbols()
+        except Exception:
+            return {}
+    try:
+        with open(SECTOR_CACHE) as f:
+            return json.load(f)
+    except Exception:
+        return {}
 
 
 def fetch_closes(symbols: list[str], period: str = "2y") -> pd.DataFrame:

@@ -13,18 +13,25 @@ Ayarlar ve risk limitleri: `config.py`.
 
 ## Ajan ekibi (`agents/`)
 
-| # | Ajan | Görev | Anahtar |
-|---|---|---|---|
-| 1 | Scanner | S&P 500 momentum taraması | - |
-| 2 | News | Yahoo Finance başlıkları + duygu puanı | - |
-| 3 | Entry | Değerlendirilecek adayları seçer | - |
-| 4 | Exit | Stop, iz süren stop, trend kırılması | - |
-| 5 | Timemachine | Backtest (`python bot.py backtest`) | - |
-| 6 | Risk | Kayıp limitleri, kill switch | - |
-| 7 | Budget | Pozisyon büyüklüğü (Analyst güvenine göre) | - |
-| 8 | Broker | Kağıt (ileride IBKR) | - |
-| 9 | Alert | Telegram | `TELEGRAM_BOT_TOKEN` |
-| 10 | Analyst | Onay/veto (Claude ya da kural) | `ANTHROPIC_API_KEY` (isteğe bağlı) |
-| 11 | Pelosi | Kongre alımları | `QUIVER_API_KEY` (isteğe bağlı, ücretli) |
+Her saat çalışan ucuz ajanlar: Regime, Scanner, Exit, Risk, Journal. Pahalı/yavaş ajanlar
+(Sector, Earnings, News, Insider, Analyst) yalnızca kısa listedeki birkaç aday için çalışır.
+
+| Ajan | Görev | Ne zaman |
+|---|---|---|
+| Regime | SPY 200 gün ort. + VIX ile mod (saldırı/normal/savunma/kriz) ve pozisyon sayısı | her tur |
+| Scanner | S&P 500 momentum taraması | her tur |
+| Exit | Stop, iz süren stop, trend kırılması | her tur |
+| Risk | Kayıp limitleri, kill switch | her tur |
+| Entry + Budget | Kısa liste ve pozisyon büyüklüğü (ücretsiz hesap adımları) | alım varsa |
+| Sector | Aynı sektörde yığılmayı engeller | kısa liste |
+| Earnings | Bilançoya 3 gün kala almaz | kısa liste |
+| News | Yahoo başlıkları + duygu puanı | kısa liste |
+| Insider | Son 90 günde şirket içi alımlar (SEC Form 4, ücretsiz) | kısa liste |
+| Analyst | Onay/veto (Claude ya da kural) — `ANTHROPIC_API_KEY` isteğe bağlı | kısa liste |
+| Broker / Alert | Kağıt işlem + Telegram | işlemde |
+| Journal | Her satışı sinyalleriyle kaydeder, Cuma haftalık rapor | satışta |
+| Timemachine | Backtest (`python bot.py backtest`) | sadece istenince |
+
+Pelosi ajanı çıkarıldı: veri ücretli (Quiver) ve kongre işlemleri 45 güne kadar geç bildiriliyor. Yerini Insider aldı.
 
 Anahtarlar GitHub → Settings → Secrets and variables → Actions altına eklenir.

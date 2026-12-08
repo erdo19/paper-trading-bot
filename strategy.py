@@ -36,7 +36,7 @@ def ranked_candidates(ind: dict, i: int, regime_symbol: str = "SPY") -> list[tup
     c, s50, s200, r, m = (ind[k].iloc[i] for k in ("close", "sma50", "sma200", "rsi", "mom"))
     ok = (c > s200) & (s50 > s200) & (c > s50) & (r < 75) & (m > 0)
     scores = m[ok].dropna().sort_values(ascending=False)
-    return [(sym, float(v)) for sym, v in scores.items() if sym != regime_symbol]
+    return [(sym, float(v)) for sym, v in scores.items() if sym != regime_symbol and not sym.startswith("^")]
 
 
 def should_exit(ind: dict, i: int, sym: str, rank: int | None, keep_top: int) -> str | None:

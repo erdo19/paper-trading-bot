@@ -1,4 +1,4 @@
-"""10. Analyst ajanı: Scanner, News ve Pelosi ajanlarının çıktısını birleştirip alımı onaylar ya da veto eder.
+"""10. Analyst ajanı: Scanner, News ve Insider ajanlarının çıktısını birleştirip alımı onaylar ya da veto eder.
 ANTHROPIC_API_KEY varsa Claude internetten de araştırır; yoksa kural tabanlı karar verir.
 Analyst sadece ALIMLARI veto edebilir; satışlara (stoplara) karışamaz."""
 from dataclasses import dataclass
@@ -19,20 +19,20 @@ class AnalystAgent:
         self.cfg = cfg
         self.use_claude = use_claude and claude_available()
 
-    def rules(self, snap: dict, news: dict, pelosi: dict) -> Review:
+    def rules(self, snap: dict, news: dict, insider: dict) -> Review:
         s = news.get("sentiment", 0.0)
-        conf = 0.6 + 0.25 * s + (0.1 if pelosi.get("bought_by") else 0.0)
+        conf = 0.6 + 0.25 * s + (0.1 if insider.get("buys") else 0.0)
         if snap["rsi"] > 72:
             conf -= 0.1
         conf = max(0.0, min(1.0, conf))
         if s <= -0.3:
             return Review(False, conf, f"haberler olumsuz (duygu {s:+.2f})", "kural")
         bits = [f"momentum {snap['mom']*100:+.0f}%", f"haber duygusu {s:+.2f}"]
-        if pelosi.get("bought_by"):
-            bits.append("Kongre alımı: " + ", ".join(pelosi["bought_by"]))
+        if insider.get("buys"):
+            bits.append(f"şirket içi alım: {insider['buys']} işlem (${insider['value']:,.0f})")
         return Review(conf >= self.cfg.claude_min_confidence, conf, ", ".join(bits), "kural")
 
-    def claude(self, sym: str, snap: dict, news: dict, pelosi: dict) -> Review:
+    def claude(self, sym: str, snap: dict, news: dict, insider: dict) -> Review:
         import anthropic
         from analyst import SYSTEM
         prompt = (
@@ -41,8 +41,8 @@ class AnalystAgent:
             + "\nRecent headlines (Yahoo Finance, last 48h):\n"
             + ("\n".join(f"- {t}" for t in news.get("titles", [])) or "- none")
             + f"\nHeadline sentiment score: {news.get('sentiment', 0):+.2f}"
-            + (f"\nMembers of US Congress bought this stock in the last 60 days: {', '.join(pelosi['bought_by'])}"
-               if pelosi.get("bought_by") else "")
+            + (f"\nCompany insiders bought shares in the last 90 days: {insider['buys']} purchases, ${insider['value']:,.0f}"
+               if insider.get("buys") else "\nNo insider purchases in the last 90 days.")
             + "\nThe momentum scanner ranks it among the strongest S&P 500 stocks. Should the bot buy now?"
         )
         try:
@@ -59,9 +59,9 @@ class AnalystAgent:
             ok = v.action == "BUY" and v.confidence >= self.cfg.claude_min_confidence
             return Review(ok, float(v.confidence), v.reason, "claude")
         except Exception as e:
-            r = self.rules(snap, news, pelosi)
+            r = self.rules(snap, news, insider)
             r.reason += f" (Claude hatası: {type(e).__name__})"
             return r
 
-    def review(self, sym: str, snap: dict, news: dict, pelosi: dict) -> Review:
-        return self.claude(sym, snap, news, pelosi) if self.use_claude else self.rules(snap, news, pelosi)
+    def review(self, sym: str, snap: dict, news: dict, insider: dict) -> Review:
+        return self.claude(sym, snap, news, insider) if self.use_claude else self.rules(snap, news, insider)

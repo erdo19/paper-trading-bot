@@ -1,14 +1,17 @@
 """Trader ajan ekibi. Her ajan tek bir işten sorumlu; bot.py (orkestra şefi) onları sırayla çalıştırır.
+Pahalı/yavaş ajanlar (News, Earnings, Insider, Analyst) sadece kısa listedeki birkaç aday için çalışır.
 
-1 scanner   - S&P 500'ü tarar, momentum sıralaması çıkarır
-2 news      - adayların son haber başlıklarını okur, duygu puanı verir
-3 entry     - hangi adayların alım için değerlendirileceğini seçer
-4 exit      - açık pozisyonların çıkış koşullarını kontrol eder
-5 timemachine - stratejiyi geçmiş veride test eder (backtest)
-6 risk      - kayıp limitleri ve kill switch (son söz onda)
-7 budget    - pozisyon büyüklüğünü belirler
-8 broker    - emirleri uygular (kağıt / ileride IBKR)
-9 alert     - Telegram ve diğer bildirimler
-10 analyst  - tüm sinyalleri birleştirip onay/veto verir (Claude anahtarı varsa Claude)
-11 pelosi   - Kongre üyelerinin hisse alımlarını takip eder (QUIVER_API_KEY gerekir)
+Regime    - VIX + SPY trendi -> saldırı/normal/savunma/kriz modu ve pozisyon sayısı
+Scanner   - S&P 500 momentum taraması (Entry: kısa liste)
+Sector    - aynı sektörde yığılmayı sınırlar
+Earnings  - bilançoya 3 gün kala alım yok
+News      - Yahoo Finance başlıkları + duygu puanı
+Insider   - şirket yöneticilerinin son 90 gündeki alımları (SEC Form 4)
+Analyst   - tüm sinyalleri birleştirip onay/veto (ANTHROPIC_API_KEY varsa Claude)
+Risk      - kayıp limitleri, kill switch, pozisyon büyüklüğü (Budget)
+Exit      - stop-loss, iz süren stop, trend kırılması
+Broker    - kağıt (ileride IBKR)
+Alert     - Telegram
+Journal   - kapanan işlemleri sinyalleriyle kaydeder, haftalık rapor
+Timemachine - backtest (sadece elle: python bot.py backtest)
 """
