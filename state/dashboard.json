@@ -1,0 +1,188 @@
+{
+ "summary": [
+  {
+   "updated": "2026-12-09T06:30:29+00:00",
+   "market": "kapalı",
+   "equity": 300.03,
+   "start": 300.0,
+   "total_pnl": 0.03,
+   "total_pct": 0.01,
+   "cash": 246.87,
+   "positions": 1,
+   "trades": 3,
+   "regime": "henüz çalışmadı",
+   "claude_spend": 0.334,
+   "claude_budget": 4.0
+  }
+ ],
+ "agents": [
+  {
+   "agent": "Regime",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Piyasa modu ve pozisyon sınırı (SPY + VIX)",
+   "when": "her tur"
+  },
+  {
+   "agent": "Scanner",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "S&P 500 momentum taraması",
+   "when": "her tur"
+  },
+  {
+   "agent": "Exit",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Stop, iz süren stop, trend kırılması",
+   "when": "her tur"
+  },
+  {
+   "agent": "Risk",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Kayıp limitleri, kill switch",
+   "when": "her tur"
+  },
+  {
+   "agent": "News",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Haber duygusu, ciddi olay nöbeti",
+   "when": "her tur"
+  },
+  {
+   "agent": "Entry",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Kısa liste",
+   "when": "boş yer varsa"
+  },
+  {
+   "agent": "Sector",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Sektör yığılmasını engeller",
+   "when": "kısa liste"
+  },
+  {
+   "agent": "Earnings",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Bilançoya 3 gün kala almaz",
+   "when": "kısa liste"
+  },
+  {
+   "agent": "Insider",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Şirket içi alımlar (SEC Form 4)",
+   "when": "kısa liste"
+  },
+  {
+   "agent": "Analyst",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Claude ile onay / veto",
+   "when": "kısa liste"
+  },
+  {
+   "agent": "Budget",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Pozisyon büyüklüğü",
+   "when": "alımda"
+  },
+  {
+   "agent": "Broker",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Kağıt alım / satım",
+   "when": "işlemde"
+  },
+  {
+   "agent": "Journal",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "Kapanan işlemleri sinyalleriyle kaydeder",
+   "when": "satışta"
+  },
+  {
+   "agent": "News feed",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "News Telegram grubuna haber kartları",
+   "when": "her tur"
+  },
+  {
+   "agent": "Morning brief",
+   "status": "henüz çalışmadı",
+   "output": "",
+   "last_run": "",
+   "role": "09:00 sabah özeti",
+   "when": "hafta içi 09:00"
+  }
+ ],
+ "positions": [
+  {
+   "symbol": "CRL",
+   "sector": "Health Care",
+   "qty": 0.155388,
+   "entry": 342.11,
+   "price": 342.11,
+   "value": 53.16,
+   "pnl": -0.35,
+   "pnl_pct": -0.65
+  }
+ ],
+ "trades": [
+  {
+   "time": "2026-12-08 20:51",
+   "symbol": "MRNA",
+   "side": "SAT",
+   "price": 254.95,
+   "value": 53.96,
+   "pnl": 0.38,
+   "reason": "Exit ajanı: momentum sıralaması düştü (ilk 25 dışında)"
+  },
+  {
+   "time": "2026-12-08 18:02",
+   "symbol": "CRL",
+   "side": "AL",
+   "price": 342.11,
+   "value": 53.51,
+   "pnl": null,
+   "reason": "Scanner: momentum +78% (sıra 2) | Analyst (kural, güven 0.85): momentum +78%, haber duygusu +1.00"
+  },
+  {
+   "time": "2026-12-08 18:02",
+   "symbol": "MRNA",
+   "side": "AL",
+   "price": 249.87,
+   "value": 53.58,
+   "pnl": null,
+   "reason": "Scanner: momentum +433% (sıra 1) | Analyst (kural, güven 0.85): momentum +433%, haber duygusu +1.00"
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-12-08",
+   "equity": 299.97,
+   "day_pnl": -0.03
+  }
+ ]
+}
