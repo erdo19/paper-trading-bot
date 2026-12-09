@@ -155,3 +155,10 @@ Telegram gönderilemedi (1/3): URLError
 Telegram gönderilemedi (1/3): URLError
 Toplam değer: $300.12 (başlangıç $300.00)
 Claude maliyeti $0.152, 2 web araması (bugün $0.36, toplam $0.69)
+
+1 Failed download:
+['ALB']: OperationalError('database is locked')
+[PAPER] [2026-12-09 16:14 UTC] 500 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: savunma (SPY 200g ort. altında, VIX 21.3) -> en fazla 2 pozisyon
+Toplam değer: $299.76 (başlangıç $300.00)
