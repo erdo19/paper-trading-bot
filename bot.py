@@ -76,6 +76,11 @@ class Team:
         self.earnings = EarningsAgent(cfg) if live else None
         self.insider = InsiderAgent(cfg) if live else None
         self.analyst = AnalystAgent(cfg, use_claude) if live else None
+        self.activity = {}       # panel için: ajan -> (durum, çıktı)
+
+    def act(self, agent: str, status: str, output: str):
+        if self.live:
+            self.activity[agent] = {"status": status, "output": output[:400]}
 
 
 def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
@@ -91,6 +96,8 @@ def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
         price = float(prices[sym])
         pnl = broker.sell(sym, price, why, ts.isoformat())
         team.journal.record(sym, pos, pnl, why, ts)
+        team.act("Broker", "işlem", f"SAT {sym} @ ${price:.2f}, K/Z ${pnl:+.2f}")
+        team.act("Journal", "kayıt", f"{sym} kapanışı kaydedildi (K/Z ${pnl:+.2f})")
         log(f"SAT {sym} @ {price:.2f} ({why}) PnL ${pnl:+.2f}")
 
     # Risk: kill switch -> her şeyi sat ve dur
@@ -100,6 +107,7 @@ def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
         if team.live and not st.get("halt_alerted"):
             team.alert.warn("KILL SWITCH", f"Toplam kayıp limiti aşıldı. Değer ${broker.equity(prices):.2f}. Bot durdu.")
             st["halt_alerted"] = True
+        team.act("Risk", "uyarı", "KILL SWITCH: bot durdu")
         log(f"KILL SWITCH: değer ${broker.equity(prices):.2f}. Bot durdu, manuel inceleme gerekli.")
         return
 
@@ -108,19 +116,30 @@ def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
     rank_of = {sym: n for n, (sym, _) in enumerate(candidates)}
     if team.live:
         log(f"Regime: {regime['reason']} -> en fazla {regime['cap']} pozisyon")
+        team.act("Regime", regime["mode"], f"{regime['reason']} → en fazla {regime['cap']} pozisyon")
+        team.act("Scanner", "tamam", f"{len(candidates)} uygun aday. İlk 5: "
+                 + ", ".join(f"{s} {m*100:+.0f}%" for s, m in candidates[:5]))
+        team.act("Risk", "normal", f"Bugün {st.get('trades_today', 0)} işlem, kill switch kapalı, "
+                 f"başlangıca göre ${equity - cfg.starting_capital:+.2f}")
+    exits = []
 
     # Exit
     for sym in list(st["positions"]):
         why = team.exit.check(ind, i, sym, st["positions"][sym], rank_of.get(sym))
         if why:
             close(sym, f"Exit ajanı: {why}")
+            exits.append(f"{sym}: {why}")
+    team.act("Exit", "satış" if exits else "tamam",
+             "; ".join(exits) if exits else f"{len(st['positions'])} pozisyon kontrol edildi, çıkış sinyali yok")
 
     # News nöbeti: elimizdeki hisselerde kötü haber varsa çık (her turda, sadece tutulan hisseler)
     if team.live:
+        team.act("News", "nöbette", f"Eldeki hisseler izleniyor: {', '.join(st['positions']) or 'yok'}")
         for sym in list(st["positions"]):
             why = team.news.watch(sym)
             if why:
                 sell, why = team.analyst.confirm_exit(sym, why, team.news.headlines(sym, hours=24))
+                team.act("News", "uyarı", f"{sym}: {why}")
                 if not sell:
                     log(f"{sym}: News uyarısı, Analyst tut dedi: {why}")
                     continue
@@ -131,6 +150,9 @@ def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
     cap = regime["cap"]
     shortlist = team.entry.shortlist(candidates, st["positions"], cap, prices,
                                      team.budget.max_per_trade(st, broker.equity(prices)))
+    team.act("Entry", "tamam" if len(st["positions"]) < cap else "dolu",
+             f"Kısa liste: {', '.join(s for s, _ in shortlist) or 'yok'}" if len(st["positions"]) < cap
+             else f"Pozisyonlar dolu ({len(st['positions'])}/{cap}), yeni alım aranmadı")
     looked = 0
     for sym, score in shortlist:
         if len(st["positions"]) >= cap:
@@ -144,6 +166,7 @@ def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
         if team.live:
             ok, sec = team.sector.allowed(sym, st["positions"], cap)
             if not ok:
+                team.act("Sector", "red", f"{sym}: {sec}")
                 log(f"{sym}: Sector ajanı reddetti: {sec}")
                 continue
             signals["sector"] = sec
@@ -151,11 +174,18 @@ def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
                 break
             looked += 1
             earn = team.earnings.run(sym)
+            team.act("Earnings", "red" if earn["blocked"] else "tamam",
+                     f"{sym}: bilanço {earn['date'] or 'bilinmiyor'}" + (f" ({earn['days']} gün)" if earn.get("days") is not None else ""))
             if earn["blocked"]:
                 log(f"{sym}: Earnings ajanı reddetti: bilanço {earn['date']} ({earn['days']} gün)")
                 continue
             news, ins = team.news.run(sym), team.insider.run(sym)
             rev = team.analyst.review(sym, snap, news, ins)
+            team.act("News", "tamam", f"{sym}: {len(news['titles'])} başlık, duygu {news['sentiment']:+.2f}"
+                     + (f", 🚩 {news['red_flags'][0][:80]}" if news.get("red_flags") else ""))
+            team.act("Insider", "tamam", f"{sym}: son 90 günde {ins['buys']} içeriden alım")
+            team.act("Analyst", "onay" if rev.approve else "veto",
+                     f"{sym} ({rev.by}, güven {rev.confidence:.2f}): {rev.reason}")
             signals.update(news_sentiment=round(news["sentiment"], 2), insider_buys=ins["buys"],
                            analyst_conf=round(rev.confidence, 2), analyst_by=rev.by)
             if not rev.approve:
@@ -166,10 +196,13 @@ def step(cfg, broker, risk, ind, i, ts, team=None, log=print):
             conf, why_a = 0.7, "backtest"
         size, why = team.budget.size(st, broker.equity(prices), conf)
         if size == 0:
+            team.act("Budget", "red", f"{sym}: {why}")
             log(f"{sym}: Risk ajanı reddetti: {why}")
             break
         reason = f"Scanner: momentum {score*100:+.0f}% (sıra {rank_of[sym] + 1}) | Mod: {regime['mode']} | {why_a}"
         broker.buy(sym, size, float(prices[sym]), reason, ts.isoformat())
+        team.act("Budget", "tamam", f"{sym}: ${size:.2f} ayrıldı (güven {conf:.2f})")
+        team.act("Broker", "işlem", f"AL {sym} ${size:.2f} @ ${float(prices[sym]):.2f}")
         if sym in st["positions"]:
             st["positions"][sym]["signals"] = signals
         log(f"AL {sym} ${size:.2f} @ {float(prices[sym]):.2f} | {reason}")
@@ -217,6 +250,11 @@ def run_once(cfg=None):
             daily_summary(cfg)
         except Exception as e:
             print(f"Gün sonu özeti yazılamadı: {e}", flush=True)
+        try:
+            import dashboard
+            dashboard.write(cfg, PaperBroker(cfg).state, market="kapalı")
+        except Exception as e:
+            print(f"Panel yazılamadı: {e}", flush=True)
         return
     broker, risk = make_broker(cfg), RiskManager(cfg)
     try:
@@ -230,14 +268,23 @@ def run_once(cfg=None):
         broker.save()
         try:
             from agents import newsroom
+            before = len(newsroom._sent())
             moved = newsroom.big_moves(ind, team.news)
             team.news.market_movers()
             team.news.telegram_digest()
             looked = [v[0] for v in team.news.seen.values() if v[0].replace("-", "").isalnum()]
             newsroom.rating_changes(list(broker.state["positions"]) + moved + looked)
             newsroom.earnings_results()
+            team.activity["News feed"] = {"status": "tamam",
+                                          "output": f"{len(newsroom._sent()) - before} yeni kart gönderildi"
+                                                    + (f" (büyük hareket: {', '.join(moved)})" if moved else "")}
         except Exception as e:
             print(f"Haber özeti gönderilemedi: {type(e).__name__}: {e}", flush=True)
+        try:
+            import dashboard
+            dashboard.write(cfg, broker.state, ind["close"].iloc[-1], team.activity)
+        except Exception as e:
+            print(f"Panel yazılamadı: {e}", flush=True)
         print(f"Toplam değer: ${broker.equity(ind['close'].iloc[-1]):.2f} (başlangıç ${cfg.starting_capital:.2f})", flush=True)
     finally:
         if hasattr(broker, "close"):
@@ -354,5 +401,9 @@ if __name__ == "__main__":
             from analyst import claude_available
             newsroom.morning_brief(AnalystAgent(CONFIG, claude_available()))
             newsroom.earnings_results()
+            import dashboard
+            dashboard.write(CONFIG, PaperBroker(CONFIG).state,
+                            activity={"Morning brief": {"status": "gönderildi", "output": "Sabah özeti News grubuna gönderildi"}},
+                            market="açılış öncesi")
         {"once": run_once, "claude": claude_test, "news": news_now, "brief": brief, "backtest": backtest, "status": status, "scan": scan,
          "telegram": telegram_test, "demo": demo}.get(cmd, lambda: print(__doc__))()
