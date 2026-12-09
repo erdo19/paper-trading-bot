@@ -1,14 +1,14 @@
 {
- "total": 0.4731,
+ "total": 0.5378,
  "days": {
   "2026-12-08": 0.334,
-  "2026-12-09": 0.1391
+  "2026-12-09": 0.2038
  },
  "cache": {
-  "2026-12-08:CRL": {
+  "2026-12-09:PTC": {
    "ok": true,
    "conf": 0.62,
-   "reason": "The next earnings report is about Nov 4, 2026, so there is no near-term earnings risk. The $1B convertible note offering is mild dilution and financing news rather than a concrete red flag, and the trend is intact (close above the 50-day and 200-day averages, RSI 53.8). Insider selling is a minor concern."
+   "reason": "PTC is at a 52-week high with an intact uptrend (close above the 50-day and 200-day averages) and an RSI of 62.6, which is below the 75 limit. The next earnings report is about Feb 3, 2027, so it isn't within days, and my search found no concrete negative news. One search result mentioned a BMO downgrade to Market Perform, which is a minor caution."
   }
  }
 }

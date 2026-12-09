@@ -138,3 +138,19 @@ Claude maliyeti $0.198, 2 web araması (bugün $0.33, toplam $0.33)
 [2026-12-08 22:02 UTC] Borsa (ana seans) kapalı, işlem yok.
 [2026-12-09 06:30 UTC] Borsa (ana seans) kapalı, işlem yok.
 Claude maliyeti $0.139, 2 web araması (bugün $0.14, toplam $0.47)
+
+1 Failed download:
+['FICO']: OperationalError('database is locked')
+[PAPER] [2026-12-09 14:55 UTC] 500 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: savunma (SPY 200g ort. altında, VIX 21.3) -> en fazla 2 pozisyon
+Claude maliyeti $0.065, 2 web araması (bugün $0.20, toplam $0.54)
+🔔 🟢 ALIM PTC (kağıt): Tarih: 09.12.2026 09:56:13 (Toronto)
+Adet: 0.2440
+Fiyat: $196.96
+Tutar: $48.41
+Neden: Scanner: momentum +73% (sıra 2) | Mod: savunma | Analyst (claude, güven 0.62): PTC is at a 52-week high with an intact u
+AL PTC $48.41 @ 196.86 | Scanner: momentum +73% (sıra 2) | Mod: savunma | Analyst (claude, güven 0.62): PTC is at a 52-week high with an intact uptrend (close above the 50-day and 200-day averages) and an RSI of 62.6, which is below the 75 limit. The next earnings report is about Feb 3, 2027, so it isn't within days, and my search found no concrete negative news. One search result mentioned a BMO downgrade to Market Perform, which is a minor caution.
+Telegram gönderilemedi (1/3): URLError
+Telegram gönderilemedi (1/3): URLError
+Toplam değer: $300.12 (başlangıç $300.00)

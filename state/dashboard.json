@@ -1,66 +1,66 @@
 {
  "summary": [
   {
-   "updated": "2026-12-09T14:51:22+00:00",
-   "market": "açılış öncesi",
-   "equity": 300.03,
+   "updated": "2026-12-09T14:57:03+00:00",
+   "market": "açık",
+   "equity": 300.12,
    "start": 300.0,
-   "total_pnl": 0.03,
-   "total_pct": 0.01,
-   "cash": 246.87,
-   "positions": 1,
-   "trades": 3,
-   "regime": "henüz çalışmadı",
-   "claude_spend": 0.473,
+   "total_pnl": 0.12,
+   "total_pct": 0.04,
+   "cash": 198.46,
+   "positions": 2,
+   "trades": 4,
+   "regime": "savunma",
+   "claude_spend": 0.538,
    "claude_budget": 4.0
   }
  ],
  "agents": [
   {
    "agent": "Regime",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "savunma",
+   "output": "savunma (SPY 200g ort. altında, VIX 21.3) → en fazla 2 pozisyon",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "Piyasa modu ve pozisyon sınırı (SPY + VIX)",
    "when": "her tur"
   },
   {
    "agent": "Scanner",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "tamam",
+   "output": "161 uygun aday. İlk 5: CRL +84%, PTC +73%, ACN +55%, MTD +55%, OKTA +53%",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "S&P 500 momentum taraması",
    "when": "her tur"
   },
   {
    "agent": "Exit",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "tamam",
+   "output": "1 pozisyon kontrol edildi, çıkış sinyali yok",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "Stop, iz süren stop, trend kırılması",
    "when": "her tur"
   },
   {
    "agent": "Risk",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "normal",
+   "output": "Bugün 0 işlem, kill switch kapalı, başlangıca göre $+0.49",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "Kayıp limitleri, kill switch",
    "when": "her tur"
   },
   {
    "agent": "News",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "tamam",
+   "output": "PTC: 0 başlık, duygu +0.00",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "Haber duygusu, ciddi olay nöbeti",
    "when": "her tur"
   },
   {
    "agent": "Entry",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "tamam",
+   "output": "Kısa liste: PTC, ACN, MTD, OKTA",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "Kısa liste",
    "when": "boş yer varsa"
   },
@@ -74,41 +74,41 @@
   },
   {
    "agent": "Earnings",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "tamam",
+   "output": "PTC: bilanço 2027-02-09 (62 gün)",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "Bilançoya 3 gün kala almaz",
    "when": "kısa liste"
   },
   {
    "agent": "Insider",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "tamam",
+   "output": "PTC: son 90 günde 0 içeriden alım",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "Şirket içi alımlar (SEC Form 4)",
    "when": "kısa liste"
   },
   {
    "agent": "Analyst",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "onay",
+   "output": "PTC (claude, güven 0.62): PTC is at a 52-week high with an intact uptrend (close above the 50-day and 200-day averages) and an RSI of 62.6, which is below the 75 limit. The next earnings report is about Feb 3, 2027, so it isn't within days, and my search found no concrete negative news. One search result mentioned a BMO downgrade to Market Perform, which is a minor caution.",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "Claude ile onay / veto",
    "when": "kısa liste"
   },
   {
    "agent": "Budget",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "tamam",
+   "output": "PTC: $48.41 ayrıldı (güven 0.62)",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "Pozisyon büyüklüğü",
    "when": "alımda"
   },
   {
    "agent": "Broker",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "işlem",
+   "output": "AL PTC $48.41 @ $196.86",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "Kağıt alım / satım",
    "when": "işlemde"
   },
@@ -122,9 +122,9 @@
   },
   {
    "agent": "News feed",
-   "status": "henüz çalışmadı",
-   "output": "",
-   "last_run": "",
+   "status": "tamam",
+   "output": "15 yeni kart gönderildi (büyük hareket: COIN, MU, SNPS, SMCI, HOOD)",
+   "last_run": "2026-12-09T14:57:03+00:00",
    "role": "News Telegram grubuna haber kartları",
    "when": "her tur"
   },
@@ -143,13 +143,32 @@
    "sector": "Health Care",
    "qty": 0.155388,
    "entry": 342.11,
-   "price": 342.11,
-   "value": 53.16,
-   "pnl": -0.35,
-   "pnl_pct": -0.65
+   "price": 345.06,
+   "value": 53.62,
+   "pnl": 0.11,
+   "pnl_pct": 0.2
+  },
+  {
+   "symbol": "PTC",
+   "sector": "Information Technology",
+   "qty": 0.244011,
+   "entry": 196.96,
+   "price": 196.86,
+   "value": 48.04,
+   "pnl": -0.37,
+   "pnl_pct": -0.77
   }
  ],
  "trades": [
+  {
+   "time": "2026-12-09 14:55",
+   "symbol": "PTC",
+   "side": "AL",
+   "price": 196.96,
+   "value": 48.41,
+   "pnl": null,
+   "reason": "Scanner: momentum +73% (sıra 2) | Mod: savunma | Analyst (claude, güven 0.62): PTC is at a 52-week high with an intact uptrend (close above the 50-day and 200-day averages) and an RSI of 62.6, which is below the 75 limit. The next earnings report is about Feb 3, 2027, so it isn't within days, and my search found no concrete negative news. One search result mentioned a BMO downgrade to Market Perform, which is a minor caution."
+  },
   {
    "time": "2026-12-08 20:51",
    "symbol": "MRNA",

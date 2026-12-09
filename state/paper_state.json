@@ -1,15 +1,31 @@
 {
-  "cash": 246.87166115928346,
+  "cash": 198.46166115928347,
   "positions": {
     "CRL": {
       "qty": 0.1553881760074652,
       "entry": 342.1109724426269,
-      "peak": 342.94000244140625,
+      "peak": 345.05999755859375,
       "cost": 53.51
+    },
+    "PTC": {
+      "qty": 0.24401088011817065,
+      "entry": 196.95843061065673,
+      "peak": 196.95843061065673,
+      "cost": 48.41,
+      "signals": {
+        "opened_at": "2026-12-09T14:55:30.545594+00:00",
+        "regime": "savunma",
+        "momentum": 0.729,
+        "sector": "Information Technology",
+        "news_sentiment": 0.0,
+        "insider_buys": 0,
+        "analyst_conf": 0.62,
+        "analyst_by": "claude"
+      }
     }
   },
-  "day": "2026-12-08",
-  "day_start_equity": 300.0,
-  "trades_today": 3,
+  "day": "2026-12-09",
+  "day_start_equity": 300.48990479305377,
+  "trades_today": 1,
   "halted": false
 }
