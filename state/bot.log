@@ -191,3 +191,24 @@ Ekip: Analyst Claude (claude-sonnet-5-5)
 Regime: savunma (SPY 200g ort. altında, VIX 20.1) -> en fazla 2 pozisyon
 Toplam değer: $298.77 (başlangıç $300.00)
 Claude maliyeti $0.188, 3 web araması (bugün $0.31, toplam $1.00)
+[PAPER] [2026-12-10 16:13 UTC] 501 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: savunma (SPY 200g ort. altında, VIX 23.4) -> en fazla 2 pozisyon
+🔔 🔴 SATIŞ CRL (kağıt): Tarih: 10.12.2026 11:13:52 (Toronto)
+Adet: 0.1554
+Fiyat: $330.12
+Tutar: $50.95
+Kâr/Zarar: $-2.56
+Neden: Exit ajanı: trend bozuldu (fiyat < SMA50)
+SAT CRL @ 330.29 (Exit ajanı: trend bozuldu (fiyat < SMA50)) PnL $-2.56
+Claude maliyeti $0.069, 2 web araması (bugün $0.38, toplam $1.07)
+🔔 🟢 ALIM MRNA (kağıt): Tarih: 10.12.2026 11:14:04 (Toronto)
+Adet: 0.1943
+Fiyat: $242.44
+Tutar: $47.46
+Neden: Scanner: momentum +377% (sıra 1) | Mod: savunma | Analyst (claude, güven 0.60): The trend is intact (close above the 50-
+AL MRNA $47.46 @ 242.32 | Scanner: momentum +377% (sıra 1) | Mod: savunma | Analyst (claude, güven 0.60): The trend is intact (close above the 50-day and 200-day averages), RSI is 70.3 (below the 75 cutoff), and the next earnings report is around Feb 25, 2027, so nothing is due within days. The headlines are mostly valuation worries after a huge run, with no concrete negative catalyst, though insider selling and high volatility argue for a small position size and a tight stop.
+Telegram gönderilemedi (1/3): URLError
+Telegram gönderilemedi (1/3): URLError
+Telegram gönderilemedi (1/3): URLError
+Toplam değer: $297.01 (başlangıç $300.00)

@@ -1,15 +1,15 @@
 {
- "total": 0.9968,
+ "total": 1.0659,
  "days": {
   "2026-12-08": 0.334,
   "2026-12-09": 0.3559,
-  "2026-12-10": 0.3069
+  "2026-12-10": 0.376
  },
  "cache": {
-  "2026-12-09:PTC": {
+  "2026-12-10:MRNA": {
    "ok": true,
-   "conf": 0.62,
-   "reason": "PTC is at a 52-week high with an intact uptrend (close above the 50-day and 200-day averages) and an RSI of 62.6, which is below the 75 limit. The next earnings report is about Feb 3, 2027, so it isn't within days, and my search found no concrete negative news. One search result mentioned a BMO downgrade to Market Perform, which is a minor caution."
+   "conf": 0.6,
+   "reason": "The trend is intact (close above the 50-day and 200-day averages), RSI is 70.3 (below the 75 cutoff), and the next earnings report is around Feb 25, 2027, so nothing is due within days. The headlines are mostly valuation worries after a huge run, with no concrete negative catalyst, though insider selling and high volatility argue for a small position size and a tight stop."
   }
  }
 }

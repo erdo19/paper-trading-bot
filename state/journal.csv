@@ -1,2 +1,3 @@
 closed_at,symbol,pnl,pnl_pct,exit_reason,regime,sector,momentum,news_sentiment,insider_buys,analyst_conf,analyst_by,days_held
 2026-12-08T20:51:04.206414+00:00,MRNA,0.38,0.71,Exit ajanı: momentum sıralaması düştü (ilk 25 dışında),,,,,,,,
+2026-12-10T16:13:26.678792+00:00,CRL,-2.56,-4.79,Exit ajanı: trend bozuldu (fiyat < SMA50),,,,,,,,

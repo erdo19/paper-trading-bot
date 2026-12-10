@@ -1,12 +1,6 @@
 {
-  "cash": 198.46166115928347,
+  "cash": 201.94916155957833,
   "positions": {
-    "CRL": {
-      "qty": 0.1553881760074652,
-      "entry": 342.1109724426269,
-      "peak": 345.05999755859375,
-      "cost": 53.51
-    },
     "PTC": {
       "qty": 0.24401088011817065,
       "entry": 196.95843061065673,
@@ -22,10 +16,26 @@
         "analyst_conf": 0.62,
         "analyst_by": "claude"
       }
+    },
+    "MRNA": {
+      "qty": 0.19431518384123178,
+      "entry": 242.44116732788083,
+      "peak": 242.44116732788083,
+      "cost": 47.46,
+      "signals": {
+        "opened_at": "2026-12-10T16:13:26.678792+00:00",
+        "regime": "savunma",
+        "momentum": 3.7706,
+        "sector": "Health Care",
+        "news_sentiment": 1.0,
+        "insider_buys": 0,
+        "analyst_conf": 0.6,
+        "analyst_by": "claude"
+      }
     }
   },
   "day": "2026-12-10",
   "day_start_equity": 298.76634874715955,
-  "trades_today": 0,
+  "trades_today": 2,
   "halted": false
 }
