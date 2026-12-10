@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated": "2026-12-10T14:51:40+00:00",
-   "market": "açılış öncesi",
-   "equity": 299.36,
+   "updated": "2026-12-10T14:54:28+00:00",
+   "market": "açık",
+   "equity": 298.77,
    "start": 300.0,
-   "total_pnl": -0.64,
-   "total_pct": -0.21,
+   "total_pnl": -1.23,
+   "total_pct": -0.41,
    "cash": 198.46,
    "positions": 2,
    "trades": 4,
@@ -19,16 +19,16 @@
   {
    "agent": "Regime",
    "status": "savunma",
-   "output": "savunma (SPY 200g ort. altında, VIX 22.6) → en fazla 2 pozisyon",
-   "last_run": "2026-12-09T20:51:33+00:00",
+   "output": "savunma (SPY 200g ort. altında, VIX 20.1) → en fazla 2 pozisyon",
+   "last_run": "2026-12-10T14:54:28+00:00",
    "role": "Piyasa modu ve pozisyon sınırı (SPY + VIX)",
    "when": "her tur"
   },
   {
    "agent": "Scanner",
    "status": "tamam",
-   "output": "163 uygun aday. İlk 5: MRNA +403%, CRL +84%, PTC +73%, SN +69%, ACN +55%",
-   "last_run": "2026-12-09T20:51:33+00:00",
+   "output": "149 uygun aday. İlk 5: MRNA +377%, CRL +82%, PTC +71%, ACN +56%, MTD +51%",
+   "last_run": "2026-12-10T14:54:28+00:00",
    "role": "S&P 500 momentum taraması",
    "when": "her tur"
   },
@@ -36,15 +36,15 @@
    "agent": "Exit",
    "status": "tamam",
    "output": "2 pozisyon kontrol edildi, çıkış sinyali yok",
-   "last_run": "2026-12-09T20:51:33+00:00",
+   "last_run": "2026-12-10T14:54:28+00:00",
    "role": "Stop, iz süren stop, trend kırılması",
    "when": "her tur"
   },
   {
    "agent": "Risk",
    "status": "normal",
-   "output": "Bugün 1 işlem, kill switch kapalı, başlangıca göre $-0.64",
-   "last_run": "2026-12-09T20:51:33+00:00",
+   "output": "Bugün 0 işlem, kill switch kapalı, başlangıca göre $-1.23",
+   "last_run": "2026-12-10T14:54:28+00:00",
    "role": "Kayıp limitleri, kill switch",
    "when": "her tur"
   },
@@ -52,7 +52,7 @@
    "agent": "News",
    "status": "nöbette",
    "output": "Eldeki hisseler izleniyor: CRL, PTC",
-   "last_run": "2026-12-09T20:51:33+00:00",
+   "last_run": "2026-12-10T14:54:28+00:00",
    "role": "Haber duygusu, ciddi olay nöbeti",
    "when": "her tur"
   },
@@ -60,7 +60,7 @@
    "agent": "Entry",
    "status": "dolu",
    "output": "Pozisyonlar dolu (2/2), yeni alım aranmadı",
-   "last_run": "2026-12-09T20:51:33+00:00",
+   "last_run": "2026-12-10T14:54:28+00:00",
    "role": "Kısa liste",
    "when": "boş yer varsa"
   },
@@ -123,8 +123,8 @@
   {
    "agent": "News feed",
    "status": "tamam",
-   "output": "3 yeni kart gönderildi",
-   "last_run": "2026-12-09T20:51:33+00:00",
+   "output": "10 yeni kart gönderildi (büyük hareket: AVGO, CIEN, SKYD)",
+   "last_run": "2026-12-10T14:54:28+00:00",
    "role": "News Telegram grubuna haber kartları",
    "when": "her tur"
   },
@@ -143,20 +143,20 @@
    "sector": "Health Care",
    "qty": 0.155388,
    "entry": 342.11,
-   "price": 340.27,
-   "value": 52.87,
-   "pnl": -0.64,
-   "pnl_pct": -1.19
+   "price": 336.48,
+   "value": 52.29,
+   "pnl": -1.22,
+   "pnl_pct": -2.29
   },
   {
    "symbol": "PTC",
    "sector": "Information Technology",
    "qty": 0.244011,
    "entry": 196.96,
-   "price": 196.8,
+   "price": 196.79,
    "value": 48.02,
    "pnl": -0.39,
-   "pnl_pct": -0.8
+   "pnl_pct": -0.81
   }
  ],
  "trades": [
