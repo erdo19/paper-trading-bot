@@ -1,8 +1,8 @@
 {
  "summary": [
   {
-   "updated": "2026-12-10T14:54:28+00:00",
-   "market": "açık",
+   "updated": "2026-12-10T15:28:33+00:00",
+   "market": "açılış öncesi",
    "equity": 298.77,
    "start": 300.0,
    "total_pnl": -1.23,
@@ -11,7 +11,7 @@
    "positions": 2,
    "trades": 4,
    "regime": "savunma",
-   "claude_spend": 0.809,
+   "claude_spend": 0.997,
    "claude_budget": 4.0
   }
  ],
@@ -132,7 +132,7 @@
    "agent": "Morning brief",
    "status": "gönderildi",
    "output": "Sabah özeti News grubuna gönderildi",
-   "last_run": "2026-12-10T14:51:40+00:00",
+   "last_run": "2026-12-10T15:28:33+00:00",
    "role": "09:00 sabah özeti",
    "when": "hafta içi 09:00"
   }
