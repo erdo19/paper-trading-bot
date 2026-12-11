@@ -261,3 +261,12 @@ Toplam değer: $296.55 (başlangıç $300.00)
 Ekip: Analyst Claude (claude-sonnet-5-5)
 Regime: savunma (SPY 200g ort. altında, VIX 23.3) -> en fazla 2 pozisyon
 Toplam değer: $296.04 (başlangıç $300.00)
+[2026-12-11 21:40 UTC] Borsa (ana seans) kapalı, işlem yok.
+
+1 Failed download:
+['KDP']: OperationalError('database is locked')
+🔔 Gün sonu özeti: Değer $295.51 | Bugün $-0.21 | Toplam $-4.49 | 0 işlem | Pozisyonlar: PTC (-0.4%), MRNA (-3.0%)
+🔔 📒 Haftalık sinyal raporu: Tümü: 2 işlem, kazanma %50, toplam $-2.18
+Haber nötr/olumsuz: 2 işlem, kazanma %50, toplam $-2.18
+Insider alımı yok: 2 işlem, kazanma %50, toplam $-2.18
+Analist güveni <0.75: 2 işlem, kazanma %50, toplam $-2.18
