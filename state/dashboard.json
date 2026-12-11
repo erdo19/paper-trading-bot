@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated": "2026-12-11T15:20:16+00:00",
-   "market": "açılış öncesi",
-   "equity": 295.72,
+   "updated": "2026-12-11T16:05:18+00:00",
+   "market": "açık",
+   "equity": 296.07,
    "start": 300.0,
-   "total_pnl": -4.28,
-   "total_pct": -1.43,
+   "total_pnl": -3.93,
+   "total_pct": -1.31,
    "cash": 201.95,
    "positions": 2,
    "trades": 6,
@@ -19,16 +19,16 @@
   {
    "agent": "Regime",
    "status": "savunma",
-   "output": "savunma (SPY 200g ort. altında, VIX 26.0) → en fazla 2 pozisyon",
-   "last_run": "2026-12-11T14:54:41+00:00",
+   "output": "savunma (SPY 200g ort. altında, VIX 24.1) → en fazla 2 pozisyon",
+   "last_run": "2026-12-11T16:05:18+00:00",
    "role": "Piyasa modu ve pozisyon sınırı (SPY + VIX)",
    "when": "her tur"
   },
   {
    "agent": "Scanner",
    "status": "tamam",
-   "output": "131 uygun aday. İlk 5: MRNA +318%, PTC +66%, SN +62%, REGN +55%, BDX +49%",
-   "last_run": "2026-12-11T14:54:41+00:00",
+   "output": "135 uygun aday. İlk 5: MRNA +318%, PTC +66%, SN +62%, MTD +50%, BDX +49%",
+   "last_run": "2026-12-11T16:05:18+00:00",
    "role": "S&P 500 momentum taraması",
    "when": "her tur"
   },
@@ -36,15 +36,15 @@
    "agent": "Exit",
    "status": "tamam",
    "output": "2 pozisyon kontrol edildi, çıkış sinyali yok",
-   "last_run": "2026-12-11T14:54:41+00:00",
+   "last_run": "2026-12-11T16:05:18+00:00",
    "role": "Stop, iz süren stop, trend kırılması",
    "when": "her tur"
   },
   {
    "agent": "Risk",
    "status": "normal",
-   "output": "Bugün 0 işlem, kill switch kapalı, başlangıca göre $-4.29",
-   "last_run": "2026-12-11T14:54:41+00:00",
+   "output": "Bugün 0 işlem, kill switch kapalı, başlangıca göre $-3.93",
+   "last_run": "2026-12-11T16:05:18+00:00",
    "role": "Kayıp limitleri, kill switch",
    "when": "her tur"
   },
@@ -52,7 +52,7 @@
    "agent": "News",
    "status": "nöbette",
    "output": "Eldeki hisseler izleniyor: PTC, MRNA",
-   "last_run": "2026-12-11T14:54:41+00:00",
+   "last_run": "2026-12-11T16:05:18+00:00",
    "role": "Haber duygusu, ciddi olay nöbeti",
    "when": "her tur"
   },
@@ -60,7 +60,7 @@
    "agent": "Entry",
    "status": "dolu",
    "output": "Pozisyonlar dolu (2/2), yeni alım aranmadı",
-   "last_run": "2026-12-11T14:54:41+00:00",
+   "last_run": "2026-12-11T16:05:18+00:00",
    "role": "Kısa liste",
    "when": "boş yer varsa"
   },
@@ -123,8 +123,8 @@
   {
    "agent": "News feed",
    "status": "tamam",
-   "output": "15 yeni kart gönderildi (büyük hareket: APA, LUV, UAL, DELL, HAL)",
-   "last_run": "2026-12-11T14:54:41+00:00",
+   "output": "7 yeni kart gönderildi (büyük hareket: DAL)",
+   "last_run": "2026-12-11T16:05:18+00:00",
    "role": "News Telegram grubuna haber kartları",
    "when": "her tur"
   },
@@ -143,20 +143,20 @@
    "sector": "Information Technology",
    "qty": 0.244011,
    "entry": 196.96,
-   "price": 196.66,
-   "value": 47.99,
-   "pnl": -0.42,
-   "pnl_pct": -0.87
+   "price": 196.51,
+   "value": 47.95,
+   "pnl": -0.46,
+   "pnl_pct": -0.95
   },
   {
    "symbol": "MRNA",
    "sector": "Health Care",
    "qty": 0.194315,
    "entry": 242.44,
-   "price": 235.59,
-   "value": 45.78,
-   "pnl": -1.68,
-   "pnl_pct": -3.54
+   "price": 237.59,
+   "value": 46.17,
+   "pnl": -1.29,
+   "pnl_pct": -2.72
   }
  ],
  "trades": [
