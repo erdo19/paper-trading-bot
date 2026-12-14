@@ -272,3 +272,7 @@ Insider alımı yok: 2 işlem, kazanma %50, toplam $-2.18
 Analist güveni <0.75: 2 işlem, kazanma %50, toplam $-2.18
 [2026-12-11 22:13 UTC] Borsa (ana seans) kapalı, işlem yok.
 Claude maliyeti $0.182, 2 web araması (bugün $0.18, toplam $1.57)
+[PAPER] [2026-12-14 14:53 UTC] 501 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: savunma (SPY 200g ort. altında, VIX 22.6) -> en fazla 2 pozisyon
+Toplam değer: $295.16 (başlangıç $300.00)
