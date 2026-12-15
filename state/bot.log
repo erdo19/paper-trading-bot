@@ -313,4 +313,27 @@ Toplam değer: $294.40 (başlangıç $300.00)
 [2026-12-14 21:40 UTC] Borsa (ana seans) kapalı, işlem yok.
 🔔 Gün sonu özeti: Değer $294.03 | Bugün $-1.13 | Toplam $-5.97 | 0 işlem | Pozisyonlar: PTC (-0.3%), MRNA (-6.3%)
 [2026-12-14 22:13 UTC] Borsa (ana seans) kapalı, işlem yok.
-Claude maliyeti $0.182, 3 web araması (bugün $0.18, toplam $1.94)
+
+2 Failed downloads:
+['CB', 'AMD']: OperationalError('database is locked')
+[PAPER] [2026-12-15 14:52 UTC] 499 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: savunma (SPY 200g ort. altında, VIX 23.7) -> en fazla 2 pozisyon
+🔔 🔴 SATIŞ MRNA (kağıt): Tarih: 15.12.2026 09:53:07 (Toronto)
+Adet: 0.1943
+Fiyat: $225.97
+Tutar: $43.56
+Kâr/Zarar: $-3.90
+Neden: Exit ajanı: trend bozuldu (fiyat < SMA50)
+SAT MRNA @ 226.08 (Exit ajanı: trend bozuldu (fiyat < SMA50)) PnL $-3.90
+Claude maliyeti $0.066, 2 web araması (bugün $0.07, toplam $1.83)
+🔔 🟢 ALIM SN (kağıt): Tarih: 15.12.2026 09:53:18 (Toronto)
+Adet: 0.1948
+Fiyat: $247.79
+Tutar: $48.61
+Neden: Scanner: momentum +59% (sıra 2) | Mod: savunma | Analyst (claude, güven 0.68): Q3 earnings were already reported in earl
+AL SN $48.61 @ 247.67 | Scanner: momentum +59% (sıra 2) | Mod: savunma | Analyst (claude, güven 0.68): Q3 earnings were already reported in early November with higher guidance, so the next report (around February) is weeks away. SharkNinja was also just added to the S&P 500, analyst targets are being raised, and the trend is intact with RSI at 61 and price above the 50- and 200-day averages, with no concrete risk found.
+Telegram gönderilemedi (1/3): URLError
+Telegram gönderilemedi (1/3): URLError
+Telegram gönderilemedi (2/3): URLError
+Toplam değer: $293.05 (başlangıç $300.00)
