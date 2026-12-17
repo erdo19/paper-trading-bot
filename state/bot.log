@@ -412,3 +412,7 @@ Ekip: Analyst Claude (claude-sonnet-5-5)
 Regime: savunma (SPY 200g ort. altında, VIX 21.4) -> en fazla 2 pozisyon
 Telegram gönderilemedi (1/3): URLError
 Toplam değer: $292.73 (başlangıç $300.00)
+[PAPER] [2026-12-17 16:14 UTC] 501 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: savunma (SPY 200g ort. altında, VIX 21.2) -> en fazla 2 pozisyon
+Toplam değer: $292.76 (başlangıç $300.00)
