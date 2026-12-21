@@ -481,3 +481,12 @@ Claude maliyeti $0.227, 3 web araması (bugün $0.23, toplam $2.67)
 Ekip: Analyst Claude (claude-sonnet-5-5)
 Regime: savunma (SPY 200g ort. altında, VIX 17.8) -> en fazla 2 pozisyon
 Toplam değer: $294.19 (başlangıç $300.00)
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+[PAPER] [2026-12-21 16:21 UTC] 501 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+HTTP Error 401: {"finance":{"result":null,"error":{"code":"Unauthorized","description":"Invalid Crumb"}}}
+Regime: savunma (SPY 200g ort. altında, VIX 17.2) -> en fazla 2 pozisyon
+Toplam değer: $294.46 (başlangıç $300.00)
