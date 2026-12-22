@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated": "2026-12-22T16:26:16+00:00",
+   "updated": "2026-12-22T17:22:00+00:00",
    "market": "açık",
-   "equity": 293.85,
+   "equity": 293.78,
    "start": 300.0,
-   "total_pnl": -6.15,
-   "total_pct": -2.05,
+   "total_pnl": -6.22,
+   "total_pct": -2.07,
    "cash": 196.9,
    "positions": 2,
    "trades": 8,
@@ -19,16 +19,16 @@
   {
    "agent": "Regime",
    "status": "savunma",
-   "output": "savunma (SPY 200g ort. altında, VIX 17.6) → en fazla 2 pozisyon",
-   "last_run": "2026-12-22T16:26:16+00:00",
+   "output": "savunma (SPY 200g ort. altında, VIX 17.9) → en fazla 2 pozisyon",
+   "last_run": "2026-12-22T17:22:00+00:00",
    "role": "Piyasa modu ve pozisyon sınırı (SPY + VIX)",
    "when": "her tur"
   },
   {
    "agent": "Scanner",
    "status": "tamam",
-   "output": "111 uygun aday. İlk 5: MRNA +215%, PTC +69%, OKTA +66%, CRL +57%, SN +55%",
-   "last_run": "2026-12-22T16:26:16+00:00",
+   "output": "113 uygun aday. İlk 5: MRNA +215%, PTC +69%, OKTA +66%, CRL +57%, SN +55%",
+   "last_run": "2026-12-22T17:22:00+00:00",
    "role": "S&P 500 momentum taraması",
    "when": "her tur"
   },
@@ -36,15 +36,15 @@
    "agent": "Exit",
    "status": "tamam",
    "output": "2 pozisyon kontrol edildi, çıkış sinyali yok",
-   "last_run": "2026-12-22T16:26:16+00:00",
+   "last_run": "2026-12-22T17:22:00+00:00",
    "role": "Stop, iz süren stop, trend kırılması",
    "when": "her tur"
   },
   {
    "agent": "Risk",
    "status": "normal",
-   "output": "Bugün 0 işlem, kill switch kapalı, başlangıca göre $-6.15",
-   "last_run": "2026-12-22T16:26:16+00:00",
+   "output": "Bugün 0 işlem, kill switch kapalı, başlangıca göre $-6.22",
+   "last_run": "2026-12-22T17:22:00+00:00",
    "role": "Kayıp limitleri, kill switch",
    "when": "her tur"
   },
@@ -52,7 +52,7 @@
    "agent": "News",
    "status": "nöbette",
    "output": "Eldeki hisseler izleniyor: PTC, SN",
-   "last_run": "2026-12-22T16:26:16+00:00",
+   "last_run": "2026-12-22T17:22:00+00:00",
    "role": "Haber duygusu, ciddi olay nöbeti",
    "when": "her tur"
   },
@@ -60,7 +60,7 @@
    "agent": "Entry",
    "status": "dolu",
    "output": "Pozisyonlar dolu (2/2), yeni alım aranmadı",
-   "last_run": "2026-12-22T16:26:16+00:00",
+   "last_run": "2026-12-22T17:22:00+00:00",
    "role": "Kısa liste",
    "when": "boş yer varsa"
   },
@@ -123,8 +123,8 @@
   {
    "agent": "News feed",
    "status": "tamam",
-   "output": "12 yeni kart gönderildi (büyük hareket: CDNS, SNPS)",
-   "last_run": "2026-12-22T16:26:16+00:00",
+   "output": "4 yeni kart gönderildi",
+   "last_run": "2026-12-22T17:22:00+00:00",
    "role": "News Telegram grubuna haber kartları",
    "when": "her tur"
   },
@@ -143,20 +143,20 @@
    "sector": "Information Technology",
    "qty": 0.244011,
    "entry": 196.96,
-   "price": 196.83,
-   "value": 48.03,
-   "pnl": -0.38,
-   "pnl_pct": -0.79
+   "price": 196.91,
+   "value": 48.05,
+   "pnl": -0.36,
+   "pnl_pct": -0.75
   },
   {
    "symbol": "SN",
    "sector": "Consumer Discretionary",
    "qty": 0.194759,
    "entry": 247.79,
-   "price": 251.19,
-   "value": 48.92,
-   "pnl": 0.31,
-   "pnl_pct": 0.64
+   "price": 250.76,
+   "value": 48.84,
+   "pnl": 0.23,
+   "pnl_pct": 0.47
   }
  ],
  "trades": [
