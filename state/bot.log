@@ -548,3 +548,10 @@ Toplam değer: $290.69 (başlangıç $300.00)
 🔔 Gün sonu özeti: Değer $290.71 | Bugün $-3.72 | Toplam $-9.29 | 0 işlem | Pozisyonlar: PTC (-0.4%), SN (-4.8%)
 [2026-12-22 21:42 UTC] Borsa (ana seans) kapalı, işlem yok.
 Claude maliyeti $0.151, 2 web araması (bugün $0.15, toplam $2.98)
+
+1 Failed download:
+['SMCI']: OperationalError('database is locked')
+[PAPER] [2026-12-23 15:24 UTC] 500 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: savunma (SPY 200g ort. altında, VIX 16.8) -> en fazla 2 pozisyon
+Toplam değer: $291.66 (başlangıç $300.00)
