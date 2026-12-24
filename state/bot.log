@@ -579,3 +579,32 @@ Toplam değer: $292.18 (başlangıç $300.00)
 🔔 Gün sonu özeti: Değer $292.47 | Bugün $+0.81 | Toplam $-7.53 | 0 işlem | Pozisyonlar: PTC (-0.3%), SN (-1.3%)
 [2026-12-23 21:43 UTC] Borsa (ana seans) kapalı, işlem yok.
 Claude maliyeti $0.146, 2 web araması (bugün $0.15, toplam $3.13)
+
+1 Failed download:
+['MA']: OperationalError('database is locked')
+[PAPER] [2026-12-24 15:23 UTC] 500 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: saldırı (SPY 200g ort. üstünde, VIX 15.2) -> en fazla 5 pozisyon
+Claude maliyeti $0.066, 2 web araması (bugün $0.21, toplam $3.19)
+🔔 🟢 ALIM MRNA (kağıt): Tarih: 24.12.2026 10:23:42 (Toronto)
+Adet: 0.1893
+Fiyat: $245.62
+Tutar: $46.84
+Neden: Scanner: momentum +215% (sıra 1) | Mod: saldırı | Analyst (claude, güven 0.60): News is supportive: the FDA granted prio
+AL MRNA $46.84 @ 245.49 | Scanner: momentum +215% (sıra 1) | Mod: saldırı | Analyst (claude, güven 0.60): News is supportive: the FDA granted priority review to the Merck/Moderna cancer vaccine, and the next earnings report is around Feb 5, 2027, so none is due within days. The trend is intact with price above both the 50- and 200-day averages and RSI at 45.5 (not overbought), but the stock is very volatile after a roughly 700% run, so size the position small.
+Claude maliyeti $0.073, 1 web araması (bugün $0.28, toplam $3.26)
+🔔 🟢 ALIM REGN (kağıt): Tarih: 24.12.2026 10:23:52 (Toronto)
+Adet: 0.0457
+Fiyat: $1053.85
+Tutar: $48.56
+Neden: Scanner: momentum +58% (sıra 3) | Mod: saldırı | Analyst (claude, güven 0.68): REGN is in a strong uptrend (close above 
+AL REGN $48.56 @ 1053.32 | Scanner: momentum +58% (sıra 3) | Mod: saldırı | Analyst (claude, güven 0.68): REGN is in a strong uptrend (close above the 50-day and 200-day averages, RSI 61.8, below the 75 cutoff). The headlines are positive (Phase 3 PNH win, Japan approval for Dupixent, higher analyst targets), and the next earnings report looks to be around late January 2027, which is weeks away. One caveat: the $1,053 share price is more than 3x the $300 account, so the bot would need fractional shares to buy it.
+Claude maliyeti $0.069, 2 web araması (bugün $0.35, toplam $3.33)
+🔔 🟢 ALIM OKTA (kağıt): Tarih: 24.12.2026 10:24:02 (Toronto)
+Adet: 0.2069
+Fiyat: $230.61
+Tutar: $48.06
+Neden: Scanner: momentum +48% (sıra 5) | Mod: saldırı | Analyst (claude, güven 0.66): The headlines show no concrete negative c
+AL OKTA $48.06 @ 230.49 | Scanner: momentum +48% (sıra 5) | Mod: saldırı | Analyst (claude, güven 0.66): The headlines show no concrete negative catalyst. They include AI-security tailwinds, analyst target raises to about $246–250, and a valuation caveat. The trend is intact (close above the 50-day and 200-day averages), RSI is 51, and the next earnings report looks to be about two months away, since the Q2 report was on Aug 26 and Q3 appears to have already come out.  I couldn't confirm the exact next date, and a general market selloff, like the Nvidia drop mentioned in the headlines, is the main risk.
+Telegram gönderilemedi (1/3): TimeoutError
+Toplam değer: $292.37 (başlangıç $300.00)

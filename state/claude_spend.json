@@ -1,5 +1,5 @@
 {
- "total": 3.1255,
+ "total": 3.3338,
  "days": {
   "2026-12-08": 0.334,
   "2026-12-09": 0.3559,
@@ -13,13 +13,23 @@
   "2026-12-21": 0.2267,
   "2026-12-22": 0.1608,
   "2026-12-23": 0.1511,
-  "2026-12-24": 0.1457
+  "2026-12-24": 0.354
  },
  "cache": {
-  "2026-12-15:SN": {
+  "2026-12-24:MRNA": {
+   "ok": true,
+   "conf": 0.6,
+   "reason": "News is supportive: the FDA granted priority review to the Merck/Moderna cancer vaccine, and the next earnings report is around Feb 5, 2027, so none is due within days. The trend is intact with price above both the 50- and 200-day averages and RSI at 45.5 (not overbought), but the stock is very volatile after a roughly 700% run, so size the position small."
+  },
+  "2026-12-24:REGN": {
    "ok": true,
    "conf": 0.68,
-   "reason": "Q3 earnings were already reported in early November with higher guidance, so the next report (around February) is weeks away. SharkNinja was also just added to the S&P 500, analyst targets are being raised, and the trend is intact with RSI at 61 and price above the 50- and 200-day averages, with no concrete risk found."
+   "reason": "REGN is in a strong uptrend (close above the 50-day and 200-day averages, RSI 61.8, below the 75 cutoff). The headlines are positive (Phase 3 PNH win, Japan approval for Dupixent, higher analyst targets), and the next earnings report looks to be around late January 2027, which is weeks away. One caveat: the $1,053 share price is more than 3x the $300 account, so the bot would need fractional shares to buy it."
+  },
+  "2026-12-24:OKTA": {
+   "ok": true,
+   "conf": 0.66,
+   "reason": "The headlines show no concrete negative catalyst. They include AI-security tailwinds, analyst target raises to about $246\u2013250, and a valuation caveat. The trend is intact (close above the 50-day and 200-day averages), RSI is 51, and the next earnings report looks to be about two months away, since the Q2 report was on Aug 26 and Q3 appears to have already come out.  I couldn't confirm the exact next date, and a general market selloff, like the Nvidia drop mentioned in the headlines, is the main risk."
   }
  }
 }

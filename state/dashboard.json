@@ -1,34 +1,34 @@
 {
  "summary": [
   {
-   "updated": "2026-12-24T14:34:04+00:00",
-   "market": "açılış öncesi",
-   "equity": 292.18,
+   "updated": "2026-12-24T15:25:03+00:00",
+   "market": "açık",
+   "equity": 292.37,
    "start": 300.0,
-   "total_pnl": -7.82,
-   "total_pct": -2.61,
-   "cash": 196.9,
-   "positions": 2,
-   "trades": 8,
-   "regime": "savunma",
-   "claude_spend": 3.126,
+   "total_pnl": -7.63,
+   "total_pct": -2.54,
+   "cash": 53.44,
+   "positions": 5,
+   "trades": 11,
+   "regime": "saldırı",
+   "claude_spend": 3.334,
    "claude_budget": 4.0
   }
  ],
  "agents": [
   {
    "agent": "Regime",
-   "status": "savunma",
-   "output": "savunma (SPY 200g ort. altında, VIX 15.9) → en fazla 2 pozisyon",
-   "last_run": "2026-12-23T20:13:37+00:00",
+   "status": "saldırı",
+   "output": "saldırı (SPY 200g ort. üstünde, VIX 15.2) → en fazla 5 pozisyon",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "Piyasa modu ve pozisyon sınırı (SPY + VIX)",
    "when": "her tur"
   },
   {
    "agent": "Scanner",
    "status": "tamam",
-   "output": "116 uygun aday. İlk 5: MRNA +226%, PTC +72%, CBOE +57%, REGN +57%, SN +56%",
-   "last_run": "2026-12-23T20:13:37+00:00",
+   "output": "129 uygun aday. İlk 5: MRNA +215%, PTC +73%, REGN +58%, SN +53%, OKTA +48%",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "S&P 500 momentum taraması",
    "when": "her tur"
   },
@@ -36,31 +36,31 @@
    "agent": "Exit",
    "status": "tamam",
    "output": "2 pozisyon kontrol edildi, çıkış sinyali yok",
-   "last_run": "2026-12-23T20:13:37+00:00",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "Stop, iz süren stop, trend kırılması",
    "when": "her tur"
   },
   {
    "agent": "Risk",
    "status": "normal",
-   "output": "Bugün 0 işlem, kill switch kapalı, başlangıca göre $-7.82",
-   "last_run": "2026-12-23T20:13:37+00:00",
+   "output": "Bugün 0 işlem, kill switch kapalı, başlangıca göre $-6.51",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "Kayıp limitleri, kill switch",
    "when": "her tur"
   },
   {
    "agent": "News",
-   "status": "nöbette",
-   "output": "Eldeki hisseler izleniyor: PTC, SN",
-   "last_run": "2026-12-23T20:13:37+00:00",
+   "status": "tamam",
+   "output": "OKTA: 8 başlık, duygu +0.00",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "Haber duygusu, ciddi olay nöbeti",
    "when": "her tur"
   },
   {
    "agent": "Entry",
-   "status": "dolu",
-   "output": "Pozisyonlar dolu (2/2), yeni alım aranmadı",
-   "last_run": "2026-12-23T20:13:37+00:00",
+   "status": "tamam",
+   "output": "Kısa liste: MRNA, REGN, OKTA, BDX, CRL, CBOE",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "Kısa liste",
    "when": "boş yer varsa"
   },
@@ -75,40 +75,40 @@
   {
    "agent": "Earnings",
    "status": "tamam",
-   "output": "SN: bilanço 2027-02-10 (57 gün)",
-   "last_run": "2026-12-15T14:53:54+00:00",
+   "output": "OKTA: bilanço 2027-03-03 (69 gün)",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "Bilançoya 3 gün kala almaz",
    "when": "kısa liste"
   },
   {
    "agent": "Insider",
    "status": "tamam",
-   "output": "SN: son 90 günde 0 içeriden alım",
-   "last_run": "2026-12-15T14:53:54+00:00",
+   "output": "OKTA: son 90 günde 0 içeriden alım",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "Şirket içi alımlar (SEC Form 4)",
    "when": "kısa liste"
   },
   {
    "agent": "Analyst",
    "status": "onay",
-   "output": "SN (claude, güven 0.68): Q3 earnings were already reported in early November with higher guidance, so the next report (around February) is weeks away. SharkNinja was also just added to the S&P 500, analyst targets are being raised, and the trend is intact with RSI at 61 and price above the 50- and 200-day averages, with no concrete risk found.",
-   "last_run": "2026-12-15T14:53:54+00:00",
+   "output": "OKTA (claude, güven 0.66): The headlines show no concrete negative catalyst. They include AI-security tailwinds, analyst target raises to about $246–250, and a valuation caveat. The trend is intact (close above the 50-day and 200-day averages), RSI is 51, and the next earnings report looks to be about two months away, since the Q2 report was on Aug 26 and Q3 appears to have already come out.  I co",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "Claude ile onay / veto",
    "when": "kısa liste"
   },
   {
    "agent": "Budget",
    "status": "tamam",
-   "output": "SN: $48.61 ayrıldı (güven 0.68)",
-   "last_run": "2026-12-15T14:53:54+00:00",
+   "output": "OKTA: $48.06 ayrıldı (güven 0.66)",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "Pozisyon büyüklüğü",
    "when": "alımda"
   },
   {
    "agent": "Broker",
    "status": "işlem",
-   "output": "AL SN $48.61 @ $247.67",
-   "last_run": "2026-12-15T14:53:54+00:00",
+   "output": "AL OKTA $48.06 @ $230.49",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "Kağıt alım / satım",
    "when": "işlemde"
   },
@@ -123,8 +123,8 @@
   {
    "agent": "News feed",
    "status": "tamam",
-   "output": "4 yeni kart gönderildi (büyük hareket: MRVL)",
-   "last_run": "2026-12-23T20:13:37+00:00",
+   "output": "12 yeni kart gönderildi (büyük hareket: GNRC, TPR)",
+   "last_run": "2026-12-24T15:25:03+00:00",
    "role": "News Telegram grubuna haber kartları",
    "when": "her tur"
   },
@@ -143,23 +143,80 @@
    "sector": "Information Technology",
    "qty": 0.244011,
    "entry": 196.96,
-   "price": 196.42,
-   "value": 47.93,
-   "pnl": -0.48,
-   "pnl_pct": -0.99
+   "price": 196.9,
+   "value": 48.05,
+   "pnl": -0.36,
+   "pnl_pct": -0.75
   },
   {
    "symbol": "SN",
    "sector": "Consumer Discretionary",
    "qty": 0.194759,
    "entry": 247.79,
-   "price": 243.12,
-   "value": 47.35,
-   "pnl": -1.26,
-   "pnl_pct": -2.59
+   "price": 249.29,
+   "value": 48.55,
+   "pnl": -0.06,
+   "pnl_pct": -0.12
+  },
+  {
+   "symbol": "MRNA",
+   "sector": "Health Care",
+   "qty": 0.189278,
+   "entry": 245.62,
+   "price": 245.49,
+   "value": 46.47,
+   "pnl": -0.37,
+   "pnl_pct": -0.8
+  },
+  {
+   "symbol": "REGN",
+   "sector": "Health Care",
+   "qty": 0.045747,
+   "entry": 1053.85,
+   "price": 1053.32,
+   "value": 48.19,
+   "pnl": -0.37,
+   "pnl_pct": -0.77
+  },
+  {
+   "symbol": "OKTA",
+   "sector": "Information Technology",
+   "qty": 0.20689,
+   "entry": 230.61,
+   "price": 230.49,
+   "value": 47.69,
+   "pnl": -0.37,
+   "pnl_pct": -0.78
   }
  ],
  "trades": [
+  {
+   "time": "2026-12-24 15:23",
+   "symbol": "OKTA",
+   "side": "AL",
+   "price": 230.61,
+   "value": 48.06,
+   "pnl": null,
+   "reason": "Scanner: momentum +48% (sıra 5) | Mod: saldırı | Analyst (claude, güven 0.66): The headlines show no concrete negative catalyst. They include AI-security tailwinds, analyst target raises to about $246–250, and a valuation caveat. The trend is intact (close above the 50-day and 200-day averages), RSI is 51, and the next earnings report looks to be about two months away, since the Q2 report was on Aug 26 and Q3 appears to have already come out.  I couldn't confirm the exact next date, and a general market selloff, like the Nvidia drop mentioned in the headlines, is the main risk."
+  },
+  {
+   "time": "2026-12-24 15:23",
+   "symbol": "REGN",
+   "side": "AL",
+   "price": 1053.85,
+   "value": 48.56,
+   "pnl": null,
+   "reason": "Scanner: momentum +58% (sıra 3) | Mod: saldırı | Analyst (claude, güven 0.68): REGN is in a strong uptrend (close above the 50-day and 200-day averages, RSI 61.8, below the 75 cutoff). The headlines are positive (Phase 3 PNH win, Japan approval for Dupixent, higher analyst targets), and the next earnings report looks to be around late January 2027, which is weeks away. One caveat: the $1,053 share price is more than 3x the $300 account, so the bot would need fractional shares to buy it."
+  },
+  {
+   "time": "2026-12-24 15:23",
+   "symbol": "MRNA",
+   "side": "AL",
+   "price": 245.62,
+   "value": 46.84,
+   "pnl": null,
+   "reason": "Scanner: momentum +215% (sıra 1) | Mod: saldırı | Analyst (claude, güven 0.60): News is supportive: the FDA granted priority review to the Merck/Moderna cancer vaccine, and the next earnings report is around Feb 5, 2027, so none is due within days. The trend is intact with price above both the 50- and 200-day averages and RSI at 45.5 (not overbought), but the stock is very volatile after a roughly 700% run, so size the position small."
+  },
   {
    "time": "2026-12-15 14:52",
    "symbol": "SN",

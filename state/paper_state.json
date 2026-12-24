@@ -1,5 +1,5 @@
 {
-  "cash": 196.89797328964642,
+  "cash": 53.43797328964641,
   "positions": {
     "PTC": {
       "qty": 0.24401088011817065,
@@ -32,10 +32,58 @@
         "analyst_conf": 0.68,
         "analyst_by": "claude"
       }
+    },
+    "MRNA": {
+      "qty": 0.18927785714943257,
+      "entry": 245.61774261474608,
+      "peak": 245.61774261474608,
+      "cost": 46.84,
+      "signals": {
+        "opened_at": "2026-12-24T15:23:03.207826+00:00",
+        "regime": "sald\u0131r\u0131",
+        "momentum": 2.1535,
+        "sector": "Health Care",
+        "news_sentiment": -1.0,
+        "insider_buys": 0,
+        "analyst_conf": 0.6,
+        "analyst_by": "claude"
+      }
+    },
+    "REGN": {
+      "qty": 0.04574669568941507,
+      "entry": 1053.846606262207,
+      "peak": 1053.846606262207,
+      "cost": 48.56,
+      "signals": {
+        "opened_at": "2026-12-24T15:23:03.207826+00:00",
+        "regime": "sald\u0131r\u0131",
+        "momentum": 0.5781,
+        "sector": "Health Care",
+        "news_sentiment": 0.0,
+        "insider_buys": 0,
+        "analyst_conf": 0.68,
+        "analyst_by": "claude"
+      }
+    },
+    "OKTA": {
+      "qty": 0.20689034572023351,
+      "entry": 230.60525049591064,
+      "peak": 230.60525049591064,
+      "cost": 48.06,
+      "signals": {
+        "opened_at": "2026-12-24T15:23:03.207826+00:00",
+        "regime": "sald\u0131r\u0131",
+        "momentum": 0.4787,
+        "sector": "Information Technology",
+        "news_sentiment": 0.0,
+        "insider_buys": 0,
+        "analyst_conf": 0.66,
+        "analyst_by": "claude"
+      }
     }
   },
-  "day": "2026-12-23",
-  "day_start_equity": 291.66126282411943,
-  "trades_today": 0,
+  "day": "2026-12-24",
+  "day_start_equity": 293.4941324935147,
+  "trades_today": 3,
   "halted": false
 }
