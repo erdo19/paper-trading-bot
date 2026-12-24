@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated": "2026-12-24T17:18:26+00:00",
+   "updated": "2026-12-24T18:12:46+00:00",
    "market": "açık",
-   "equity": 293.01,
+   "equity": 292.52,
    "start": 300.0,
-   "total_pnl": -6.99,
-   "total_pct": -2.33,
+   "total_pnl": -7.48,
+   "total_pct": -2.49,
    "cash": 53.44,
    "positions": 5,
    "trades": 11,
@@ -20,15 +20,15 @@
    "agent": "Regime",
    "status": "saldırı",
    "output": "saldırı (SPY 200g ort. üstünde, VIX 14.9) → en fazla 5 pozisyon",
-   "last_run": "2026-12-24T17:18:26+00:00",
+   "last_run": "2026-12-24T18:12:46+00:00",
    "role": "Piyasa modu ve pozisyon sınırı (SPY + VIX)",
    "when": "her tur"
   },
   {
    "agent": "Scanner",
    "status": "tamam",
-   "output": "137 uygun aday. İlk 5: MRNA +215%, PTC +73%, REGN +58%, SN +53%, OKTA +48%",
-   "last_run": "2026-12-24T17:18:26+00:00",
+   "output": "139 uygun aday. İlk 5: MRNA +215%, PTC +73%, REGN +58%, SN +53%, OKTA +48%",
+   "last_run": "2026-12-24T18:12:46+00:00",
    "role": "S&P 500 momentum taraması",
    "when": "her tur"
   },
@@ -36,23 +36,23 @@
    "agent": "Exit",
    "status": "tamam",
    "output": "5 pozisyon kontrol edildi, çıkış sinyali yok",
-   "last_run": "2026-12-24T17:18:26+00:00",
+   "last_run": "2026-12-24T18:12:46+00:00",
    "role": "Stop, iz süren stop, trend kırılması",
    "when": "her tur"
   },
   {
    "agent": "Risk",
    "status": "normal",
-   "output": "Bugün 3 işlem, kill switch kapalı, başlangıca göre $-6.99",
-   "last_run": "2026-12-24T17:18:26+00:00",
+   "output": "Bugün 3 işlem, kill switch kapalı, başlangıca göre $-7.48",
+   "last_run": "2026-12-24T18:12:46+00:00",
    "role": "Kayıp limitleri, kill switch",
    "when": "her tur"
   },
   {
    "agent": "News",
-   "status": "uyarı",
-   "output": "OKTA: Claude: The flagged headline is a routine Zacks-style 'investors searching' piece with no negative company-specific news, and the other headlines are generic market commentary or comparisons, so the keyword flag is a false alarm.",
-   "last_run": "2026-12-24T17:18:26+00:00",
+   "status": "nöbette",
+   "output": "Eldeki hisseler izleniyor: PTC, SN, MRNA, REGN, OKTA",
+   "last_run": "2026-12-24T18:12:46+00:00",
    "role": "Haber duygusu, ciddi olay nöbeti",
    "when": "her tur"
   },
@@ -60,7 +60,7 @@
    "agent": "Entry",
    "status": "dolu",
    "output": "Pozisyonlar dolu (5/5), yeni alım aranmadı",
-   "last_run": "2026-12-24T17:18:26+00:00",
+   "last_run": "2026-12-24T18:12:46+00:00",
    "role": "Kısa liste",
    "when": "boş yer varsa"
   },
@@ -123,8 +123,8 @@
   {
    "agent": "News feed",
    "status": "tamam",
-   "output": "4 yeni kart gönderildi",
-   "last_run": "2026-12-24T17:18:26+00:00",
+   "output": "5 yeni kart gönderildi",
+   "last_run": "2026-12-24T18:12:46+00:00",
    "role": "News Telegram grubuna haber kartları",
    "when": "her tur"
   },
@@ -143,50 +143,50 @@
    "sector": "Information Technology",
    "qty": 0.244011,
    "entry": 196.96,
-   "price": 196.99,
-   "value": 48.07,
-   "pnl": -0.34,
-   "pnl_pct": -0.7
+   "price": 196.94,
+   "value": 48.06,
+   "pnl": -0.35,
+   "pnl_pct": -0.73
   },
   {
    "symbol": "SN",
    "sector": "Consumer Discretionary",
    "qty": 0.194759,
    "entry": 247.79,
-   "price": 247.43,
-   "value": 48.19,
-   "pnl": -0.42,
-   "pnl_pct": -0.87
+   "price": 245.69,
+   "value": 47.85,
+   "pnl": -0.76,
+   "pnl_pct": -1.56
   },
   {
    "symbol": "MRNA",
    "sector": "Health Care",
    "qty": 0.189278,
    "entry": 245.62,
-   "price": 251.57,
-   "value": 47.62,
-   "pnl": 0.78,
-   "pnl_pct": 1.66
+   "price": 250.86,
+   "value": 47.48,
+   "pnl": 0.64,
+   "pnl_pct": 1.37
   },
   {
    "symbol": "REGN",
    "sector": "Health Care",
    "qty": 0.045747,
    "entry": 1053.85,
-   "price": 1050.5,
-   "value": 48.06,
-   "pnl": -0.5,
-   "pnl_pct": -1.04
+   "price": 1049.51,
+   "value": 48.01,
+   "pnl": -0.55,
+   "pnl_pct": -1.13
   },
   {
    "symbol": "OKTA",
    "sector": "Information Technology",
    "qty": 0.20689,
    "entry": 230.61,
-   "price": 230.29,
-   "value": 47.64,
-   "pnl": -0.42,
-   "pnl_pct": -0.86
+   "price": 230.47,
+   "value": 47.68,
+   "pnl": -0.38,
+   "pnl_pct": -0.79
   }
  ],
  "trades": [

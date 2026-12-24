@@ -625,3 +625,7 @@ Claude maliyeti $0.013, 0 web araması (bugün $0.39, toplam $3.37)
 Uyarı: web araması yapılmadı. stop=end_turn bloklar=['text']
 OKTA: News uyarısı, Analyst tut dedi: Claude: The flagged headline is a routine Zacks-style 'investors searching' piece with no negative company-specific news, and the other headlines are generic market commentary or comparisons, so the keyword flag is a false alarm.
 Toplam değer: $293.01 (başlangıç $300.00)
+[PAPER] [2026-12-24 18:12 UTC] 501 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: saldırı (SPY 200g ort. üstünde, VIX 14.9) -> en fazla 5 pozisyon
+Toplam değer: $292.52 (başlangıç $300.00)
