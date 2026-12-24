@@ -1,17 +1,17 @@
 {
  "summary": [
   {
-   "updated": "2026-12-24T16:22:22+00:00",
+   "updated": "2026-12-24T17:18:26+00:00",
    "market": "açık",
-   "equity": 293.05,
+   "equity": 293.01,
    "start": 300.0,
-   "total_pnl": -6.95,
-   "total_pct": -2.32,
+   "total_pnl": -6.99,
+   "total_pct": -2.33,
    "cash": 53.44,
    "positions": 5,
    "trades": 11,
    "regime": "saldırı",
-   "claude_spend": 3.36,
+   "claude_spend": 3.373,
    "claude_budget": 4.0
   }
  ],
@@ -19,16 +19,16 @@
   {
    "agent": "Regime",
    "status": "saldırı",
-   "output": "saldırı (SPY 200g ort. üstünde, VIX 15.0) → en fazla 5 pozisyon",
-   "last_run": "2026-12-24T16:22:22+00:00",
+   "output": "saldırı (SPY 200g ort. üstünde, VIX 14.9) → en fazla 5 pozisyon",
+   "last_run": "2026-12-24T17:18:26+00:00",
    "role": "Piyasa modu ve pozisyon sınırı (SPY + VIX)",
    "when": "her tur"
   },
   {
    "agent": "Scanner",
    "status": "tamam",
-   "output": "132 uygun aday. İlk 5: MRNA +215%, PTC +73%, REGN +58%, SN +53%, OKTA +48%",
-   "last_run": "2026-12-24T16:22:22+00:00",
+   "output": "137 uygun aday. İlk 5: MRNA +215%, PTC +73%, REGN +58%, SN +53%, OKTA +48%",
+   "last_run": "2026-12-24T17:18:26+00:00",
    "role": "S&P 500 momentum taraması",
    "when": "her tur"
   },
@@ -36,23 +36,23 @@
    "agent": "Exit",
    "status": "tamam",
    "output": "5 pozisyon kontrol edildi, çıkış sinyali yok",
-   "last_run": "2026-12-24T16:22:22+00:00",
+   "last_run": "2026-12-24T17:18:26+00:00",
    "role": "Stop, iz süren stop, trend kırılması",
    "when": "her tur"
   },
   {
    "agent": "Risk",
    "status": "normal",
-   "output": "Bugün 3 işlem, kill switch kapalı, başlangıca göre $-6.95",
-   "last_run": "2026-12-24T16:22:22+00:00",
+   "output": "Bugün 3 işlem, kill switch kapalı, başlangıca göre $-6.99",
+   "last_run": "2026-12-24T17:18:26+00:00",
    "role": "Kayıp limitleri, kill switch",
    "when": "her tur"
   },
   {
    "agent": "News",
    "status": "uyarı",
-   "output": "OKTA: Claude: The flagged headline is a routine Zacks-style 'investors searching' piece with no negative company-specific news, and the other headlines are generic market commentary or a neutral stock comparison, so this is a false alarm.",
-   "last_run": "2026-12-24T16:22:22+00:00",
+   "output": "OKTA: Claude: The flagged headline is a routine Zacks-style 'investors searching' piece with no negative company-specific news, and the other headlines are generic market commentary or comparisons, so the keyword flag is a false alarm.",
+   "last_run": "2026-12-24T17:18:26+00:00",
    "role": "Haber duygusu, ciddi olay nöbeti",
    "when": "her tur"
   },
@@ -60,7 +60,7 @@
    "agent": "Entry",
    "status": "dolu",
    "output": "Pozisyonlar dolu (5/5), yeni alım aranmadı",
-   "last_run": "2026-12-24T16:22:22+00:00",
+   "last_run": "2026-12-24T17:18:26+00:00",
    "role": "Kısa liste",
    "when": "boş yer varsa"
   },
@@ -123,8 +123,8 @@
   {
    "agent": "News feed",
    "status": "tamam",
-   "output": "11 yeni kart gönderildi (büyük hareket: AXON)",
-   "last_run": "2026-12-24T16:22:22+00:00",
+   "output": "4 yeni kart gönderildi",
+   "last_run": "2026-12-24T17:18:26+00:00",
    "role": "News Telegram grubuna haber kartları",
    "when": "her tur"
   },
@@ -143,50 +143,50 @@
    "sector": "Information Technology",
    "qty": 0.244011,
    "entry": 196.96,
-   "price": 196.96,
-   "value": 48.06,
-   "pnl": -0.35,
-   "pnl_pct": -0.72
+   "price": 196.99,
+   "value": 48.07,
+   "pnl": -0.34,
+   "pnl_pct": -0.7
   },
   {
    "symbol": "SN",
    "sector": "Consumer Discretionary",
    "qty": 0.194759,
    "entry": 247.79,
-   "price": 248.68,
-   "value": 48.43,
-   "pnl": -0.18,
-   "pnl_pct": -0.36
+   "price": 247.43,
+   "value": 48.19,
+   "pnl": -0.42,
+   "pnl_pct": -0.87
   },
   {
    "symbol": "MRNA",
    "sector": "Health Care",
    "qty": 0.189278,
    "entry": 245.62,
-   "price": 250.1,
-   "value": 47.34,
-   "pnl": 0.5,
-   "pnl_pct": 1.06
+   "price": 251.57,
+   "value": 47.62,
+   "pnl": 0.78,
+   "pnl_pct": 1.66
   },
   {
    "symbol": "REGN",
    "sector": "Health Care",
    "qty": 0.045747,
    "entry": 1053.85,
-   "price": 1051.03,
-   "value": 48.08,
-   "pnl": -0.48,
-   "pnl_pct": -0.99
+   "price": 1050.5,
+   "value": 48.06,
+   "pnl": -0.5,
+   "pnl_pct": -1.04
   },
   {
    "symbol": "OKTA",
    "sector": "Information Technology",
    "qty": 0.20689,
    "entry": 230.61,
-   "price": 230.54,
-   "value": 47.7,
-   "pnl": -0.36,
-   "pnl_pct": -0.75
+   "price": 230.29,
+   "value": 47.64,
+   "pnl": -0.42,
+   "pnl_pct": -0.86
   }
  ],
  "trades": [
