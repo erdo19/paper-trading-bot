@@ -608,3 +608,13 @@ Neden: Scanner: momentum +48% (sıra 5) | Mod: saldırı | Analyst (claude, güv
 AL OKTA $48.06 @ 230.49 | Scanner: momentum +48% (sıra 5) | Mod: saldırı | Analyst (claude, güven 0.66): The headlines show no concrete negative catalyst. They include AI-security tailwinds, analyst target raises to about $246–250, and a valuation caveat. The trend is intact (close above the 50-day and 200-day averages), RSI is 51, and the next earnings report looks to be about two months away, since the Q2 report was on Aug 26 and Q3 appears to have already come out.  I couldn't confirm the exact next date, and a general market selloff, like the Nvidia drop mentioned in the headlines, is the main risk.
 Telegram gönderilemedi (1/3): TimeoutError
 Toplam değer: $292.37 (başlangıç $300.00)
+[PAPER] [2026-12-24 16:21 UTC] 501 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: saldırı (SPY 200g ort. üstünde, VIX 15.0) -> en fazla 5 pozisyon
+Claude maliyeti $0.013, 0 web araması (bugün $0.37, toplam $3.35)
+Uyarı: web araması yapılmadı. stop=end_turn bloklar=['text']
+MRNA: News uyarısı, Analyst tut dedi: Claude: The flagged headline is a market-wide retrospective that cites Nvidia's drop and Moderna's huge 2026 rally, so it isn't negative company-specific news, and the other headlines are routine bullish or valuation commentary with no material adverse event.
+Claude maliyeti $0.013, 0 web araması (bugün $0.38, toplam $3.36)
+Uyarı: web araması yapılmadı. stop=end_turn bloklar=['text']
+OKTA: News uyarısı, Analyst tut dedi: Claude: The flagged headline is a routine Zacks-style 'investors searching' piece with no negative company-specific news, and the other headlines are generic market commentary or a neutral stock comparison, so this is a false alarm.
+Toplam değer: $293.05 (başlangıç $300.00)
