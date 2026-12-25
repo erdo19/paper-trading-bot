@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated": "2026-12-25T16:16:13+00:00",
+   "updated": "2026-12-25T17:15:57+00:00",
    "market": "açık",
    "equity": 292.57,
    "start": 300.0,
@@ -20,7 +20,7 @@
    "agent": "Regime",
    "status": "saldırı",
    "output": "saldırı (SPY 200g ort. üstünde, VIX 14.8) → en fazla 5 pozisyon",
-   "last_run": "2026-12-25T16:16:13+00:00",
+   "last_run": "2026-12-25T17:15:57+00:00",
    "role": "Piyasa modu ve pozisyon sınırı (SPY + VIX)",
    "when": "her tur"
   },
@@ -28,7 +28,7 @@
    "agent": "Scanner",
    "status": "tamam",
    "output": "139 uygun aday. İlk 5: MRNA +215%, PTC +73%, REGN +58%, SN +53%, OKTA +48%",
-   "last_run": "2026-12-25T16:16:13+00:00",
+   "last_run": "2026-12-25T17:15:57+00:00",
    "role": "S&P 500 momentum taraması",
    "when": "her tur"
   },
@@ -36,7 +36,7 @@
    "agent": "Exit",
    "status": "tamam",
    "output": "5 pozisyon kontrol edildi, çıkış sinyali yok",
-   "last_run": "2026-12-25T16:16:13+00:00",
+   "last_run": "2026-12-25T17:15:57+00:00",
    "role": "Stop, iz süren stop, trend kırılması",
    "when": "her tur"
   },
@@ -44,7 +44,7 @@
    "agent": "Risk",
    "status": "normal",
    "output": "Bugün 0 işlem, kill switch kapalı, başlangıca göre $-7.43",
-   "last_run": "2026-12-25T16:16:13+00:00",
+   "last_run": "2026-12-25T17:15:57+00:00",
    "role": "Kayıp limitleri, kill switch",
    "when": "her tur"
   },
@@ -52,7 +52,7 @@
    "agent": "News",
    "status": "nöbette",
    "output": "Eldeki hisseler izleniyor: PTC, SN, MRNA, REGN, OKTA",
-   "last_run": "2026-12-25T16:16:13+00:00",
+   "last_run": "2026-12-25T17:15:57+00:00",
    "role": "Haber duygusu, ciddi olay nöbeti",
    "when": "her tur"
   },
@@ -60,7 +60,7 @@
    "agent": "Entry",
    "status": "dolu",
    "output": "Pozisyonlar dolu (5/5), yeni alım aranmadı",
-   "last_run": "2026-12-25T16:16:13+00:00",
+   "last_run": "2026-12-25T17:15:57+00:00",
    "role": "Kısa liste",
    "when": "boş yer varsa"
   },
@@ -123,8 +123,8 @@
   {
    "agent": "News feed",
    "status": "tamam",
-   "output": "2 yeni kart gönderildi",
-   "last_run": "2026-12-25T16:16:13+00:00",
+   "output": "3 yeni kart gönderildi",
+   "last_run": "2026-12-25T17:15:57+00:00",
    "role": "News Telegram grubuna haber kartları",
    "when": "her tur"
   },
