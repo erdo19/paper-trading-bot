@@ -648,3 +648,10 @@ Claude maliyeti $0.072, 1 web araması (bugün $0.07, toplam $3.44)
 Ekip: Analyst Claude (claude-sonnet-5-5)
 Regime: saldırı (SPY 200g ort. üstünde, VIX 14.8) -> en fazla 5 pozisyon
 Toplam değer: $292.57 (başlangıç $300.00)
+
+1 Failed download:
+['QCOM']: OperationalError('database is locked')
+[PAPER] [2026-12-25 16:15 UTC] 500 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: saldırı (SPY 200g ort. üstünde, VIX 14.8) -> en fazla 5 pozisyon
+Toplam değer: $292.57 (başlangıç $300.00)
