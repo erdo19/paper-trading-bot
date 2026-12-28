@@ -707,3 +707,7 @@ Tutar: $46.07
 Neden: Scanner: momentum +46% (sıra 4) | Mod: saldırı | Analyst (claude, güven 0.60): The trend is intact, with price above bot
 AL BDX $46.07 @ 213.80 | Scanner: momentum +46% (sıra 4) | Mod: saldırı | Analyst (claude, güven 0.60): The trend is intact, with price above both the 50-day and 200-day averages and RSI at 43, so it isn't overbought. The searches found no negative news and no earnings report within days: the next one looks to be weeks away, though the search results gave conflicting dates. Analyst sentiment is mixed (a TD Cowen Hold with a $214 target, a Stifel Buy with a $235 target), and the stock is already near the Hold target, which limits my confidence.
 Toplam değer: $288.28 (başlangıç $300.00)
+[PAPER] [2026-12-28 17:22 UTC] 501 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: saldırı (SPY 200g ort. üstünde, VIX 16.0) -> en fazla 5 pozisyon
+Toplam değer: $288.34 (başlangıç $300.00)
