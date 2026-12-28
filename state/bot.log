@@ -689,3 +689,21 @@ Ekip: Analyst Claude (claude-sonnet-5-5)
 Regime: saldırı (SPY 200g ort. üstünde, VIX 16.6) -> en fazla 5 pozisyon
 Telegram gönderilemedi (1/3): TimeoutError
 Toplam değer: $289.71 (başlangıç $300.00)
+[PAPER] [2026-12-28 16:24 UTC] 501 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: saldırı (SPY 200g ort. üstünde, VIX 16.3) -> en fazla 5 pozisyon
+🔔 🔴 SATIŞ MRNA (kağıt): Tarih: 28.12.2026 11:24:45 (Toronto)
+Adet: 0.1893
+Fiyat: $231.42
+Tutar: $43.45
+Kâr/Zarar: $-3.39
+Neden: Exit ajanı: trend bozuldu (fiyat < SMA50)
+SAT MRNA @ 231.54 (Exit ajanı: trend bozuldu (fiyat < SMA50)) PnL $-3.39
+Claude maliyeti $0.066, 2 web araması (bugün $0.23, toplam $3.67)
+🔔 🟢 ALIM BDX (kağıt): Tarih: 28.12.2026 11:24:59 (Toronto)
+Adet: 0.2137
+Fiyat: $213.91
+Tutar: $46.07
+Neden: Scanner: momentum +46% (sıra 4) | Mod: saldırı | Analyst (claude, güven 0.60): The trend is intact, with price above bot
+AL BDX $46.07 @ 213.80 | Scanner: momentum +46% (sıra 4) | Mod: saldırı | Analyst (claude, güven 0.60): The trend is intact, with price above both the 50-day and 200-day averages and RSI at 43, so it isn't overbought. The searches found no negative news and no earnings report within days: the next one looks to be weeks away, though the search results gave conflicting dates. Analyst sentiment is mixed (a TD Cowen Hold with a $214 target, a Stifel Buy with a $235 target), and the stock is already near the Hold target, which limits my confidence.
+Toplam değer: $288.28 (başlangıç $300.00)

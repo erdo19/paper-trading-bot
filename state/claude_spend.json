@@ -1,5 +1,5 @@
 {
- "total": 3.6089,
+ "total": 3.6748,
  "days": {
   "2026-12-08": 0.334,
   "2026-12-09": 0.3559,
@@ -15,23 +15,13 @@
   "2026-12-23": 0.1511,
   "2026-12-24": 0.3928,
   "2026-12-25": 0.072,
-  "2026-12-28": 0.1643
+  "2026-12-28": 0.2302
  },
  "cache": {
-  "2026-12-24:MRNA": {
+  "2026-12-28:BDX": {
    "ok": true,
    "conf": 0.6,
-   "reason": "News is supportive: the FDA granted priority review to the Merck/Moderna cancer vaccine, and the next earnings report is around Feb 5, 2027, so none is due within days. The trend is intact with price above both the 50- and 200-day averages and RSI at 45.5 (not overbought), but the stock is very volatile after a roughly 700% run, so size the position small."
-  },
-  "2026-12-24:REGN": {
-   "ok": true,
-   "conf": 0.68,
-   "reason": "REGN is in a strong uptrend (close above the 50-day and 200-day averages, RSI 61.8, below the 75 cutoff). The headlines are positive (Phase 3 PNH win, Japan approval for Dupixent, higher analyst targets), and the next earnings report looks to be around late January 2027, which is weeks away. One caveat: the $1,053 share price is more than 3x the $300 account, so the bot would need fractional shares to buy it."
-  },
-  "2026-12-24:OKTA": {
-   "ok": true,
-   "conf": 0.66,
-   "reason": "The headlines show no concrete negative catalyst. They include AI-security tailwinds, analyst target raises to about $246\u2013250, and a valuation caveat. The trend is intact (close above the 50-day and 200-day averages), RSI is 51, and the next earnings report looks to be about two months away, since the Q2 report was on Aug 26 and Q3 appears to have already come out.  I couldn't confirm the exact next date, and a general market selloff, like the Nvidia drop mentioned in the headlines, is the main risk."
+   "reason": "The trend is intact, with price above both the 50-day and 200-day averages and RSI at 43, so it isn't overbought. The searches found no negative news and no earnings report within days: the next one looks to be weeks away, though the search results gave conflicting dates. Analyst sentiment is mixed (a TD Cowen Hold with a $214 target, a Stifel Buy with a $235 target), and the stock is already near the Hold target, which limits my confidence."
   }
  }
 }
