@@ -681,3 +681,11 @@ Analist güveni <0.75: 3 işlem, kazanma %33, toplam $-6.08
 Mod: savunma: 1 işlem, kazanma %0, toplam $-3.90
 [2026-12-25 21:41 UTC] Borsa (ana seans) kapalı, işlem yok.
 Claude maliyeti $0.164, 3 web araması (bugün $0.16, toplam $3.61)
+
+1 Failed download:
+['BRO']: OperationalError('database is locked')
+[PAPER] [2026-12-28 15:20 UTC] 500 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: saldırı (SPY 200g ort. üstünde, VIX 16.6) -> en fazla 5 pozisyon
+Telegram gönderilemedi (1/3): TimeoutError
+Toplam değer: $289.71 (başlangıç $300.00)
