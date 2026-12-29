@@ -745,3 +745,10 @@ Toplam değer: $290.70 (başlangıç $300.00)
 Ekip: Analyst Claude (claude-sonnet-5-5)
 Regime: saldırı (SPY 200g ort. üstünde, VIX 15.8) -> en fazla 5 pozisyon
 Toplam değer: $290.96 (başlangıç $300.00)
+
+1 Failed download:
+['BMY']: OperationalError('database is locked')
+[PAPER] [2026-12-29 18:15 UTC] 500 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: saldırı (SPY 200g ort. üstünde, VIX 15.7) -> en fazla 5 pozisyon
+Toplam değer: $290.81 (başlangıç $300.00)
