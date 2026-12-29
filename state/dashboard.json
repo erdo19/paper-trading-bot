@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated": "2026-12-29T14:32:23+00:00",
-   "market": "açılış öncesi",
-   "equity": 288.59,
+   "updated": "2026-12-29T15:26:01+00:00",
+   "market": "açık",
+   "equity": 289.52,
    "start": 300.0,
-   "total_pnl": -11.41,
-   "total_pct": -3.8,
+   "total_pnl": -10.48,
+   "total_pct": -3.49,
    "cash": 50.82,
    "positions": 5,
    "trades": 13,
@@ -20,15 +20,15 @@
    "agent": "Regime",
    "status": "saldırı",
    "output": "saldırı (SPY 200g ort. üstünde, VIX 15.6) → en fazla 5 pozisyon",
-   "last_run": "2026-12-28T20:13:43+00:00",
+   "last_run": "2026-12-29T15:26:01+00:00",
    "role": "Piyasa modu ve pozisyon sınırı (SPY + VIX)",
    "when": "her tur"
   },
   {
    "agent": "Scanner",
    "status": "tamam",
-   "output": "135 uygun aday. İlk 5: MRNA +205%, PTC +64%, REGN +58%, SN +53%, BDX +46%",
-   "last_run": "2026-12-28T20:13:43+00:00",
+   "output": "129 uygun aday. İlk 5: MRNA +187%, PTC +58%, SN +56%, REGN +52%, HPQ +48%",
+   "last_run": "2026-12-29T15:26:01+00:00",
    "role": "S&P 500 momentum taraması",
    "when": "her tur"
   },
@@ -36,15 +36,15 @@
    "agent": "Exit",
    "status": "tamam",
    "output": "5 pozisyon kontrol edildi, çıkış sinyali yok",
-   "last_run": "2026-12-28T20:13:43+00:00",
+   "last_run": "2026-12-29T15:26:01+00:00",
    "role": "Stop, iz süren stop, trend kırılması",
    "when": "her tur"
   },
   {
    "agent": "Risk",
    "status": "normal",
-   "output": "Bugün 2 işlem, kill switch kapalı, başlangıca göre $-11.41",
-   "last_run": "2026-12-28T20:13:43+00:00",
+   "output": "Bugün 0 işlem, kill switch kapalı, başlangıca göre $-10.48",
+   "last_run": "2026-12-29T15:26:01+00:00",
    "role": "Kayıp limitleri, kill switch",
    "when": "her tur"
   },
@@ -52,7 +52,7 @@
    "agent": "News",
    "status": "nöbette",
    "output": "Eldeki hisseler izleniyor: PTC, SN, REGN, OKTA, BDX",
-   "last_run": "2026-12-28T20:13:43+00:00",
+   "last_run": "2026-12-29T15:26:01+00:00",
    "role": "Haber duygusu, ciddi olay nöbeti",
    "when": "her tur"
   },
@@ -60,7 +60,7 @@
    "agent": "Entry",
    "status": "dolu",
    "output": "Pozisyonlar dolu (5/5), yeni alım aranmadı",
-   "last_run": "2026-12-28T20:13:43+00:00",
+   "last_run": "2026-12-29T15:26:01+00:00",
    "role": "Kısa liste",
    "when": "boş yer varsa"
   },
@@ -123,8 +123,8 @@
   {
    "agent": "News feed",
    "status": "tamam",
-   "output": "1 yeni kart gönderildi",
-   "last_run": "2026-12-28T20:13:43+00:00",
+   "output": "5 yeni kart gönderildi",
+   "last_run": "2026-12-29T15:26:01+00:00",
    "role": "News Telegram grubuna haber kartları",
    "when": "her tur"
   },
@@ -143,50 +143,50 @@
    "sector": "Information Technology",
    "qty": 0.244011,
    "entry": 196.96,
-   "price": 196.74,
-   "value": 48.01,
-   "pnl": -0.4,
-   "pnl_pct": -0.83
+   "price": 196.92,
+   "value": 48.05,
+   "pnl": -0.36,
+   "pnl_pct": -0.74
   },
   {
    "symbol": "SN",
    "sector": "Consumer Discretionary",
    "qty": 0.194759,
    "entry": 247.79,
-   "price": 249.79,
-   "value": 48.65,
-   "pnl": 0.04,
-   "pnl_pct": 0.08
+   "price": 248.3,
+   "value": 48.36,
+   "pnl": -0.25,
+   "pnl_pct": -0.52
   },
   {
    "symbol": "REGN",
    "sector": "Health Care",
    "qty": 0.045747,
    "entry": 1053.85,
-   "price": 1042.19,
-   "value": 47.68,
-   "pnl": -0.88,
-   "pnl_pct": -1.82
+   "price": 1038.33,
+   "value": 47.5,
+   "pnl": -1.06,
+   "pnl_pct": -2.18
   },
   {
    "symbol": "OKTA",
    "sector": "Information Technology",
    "qty": 0.20689,
    "entry": 230.61,
-   "price": 230.66,
-   "value": 47.72,
-   "pnl": -0.34,
-   "pnl_pct": -0.7
+   "price": 238.08,
+   "value": 49.26,
+   "pnl": 1.2,
+   "pnl_pct": 2.49
   },
   {
    "symbol": "BDX",
    "sector": "Health Care",
    "qty": 0.213738,
    "entry": 213.91,
-   "price": 213.91,
-   "value": 45.72,
-   "pnl": -0.35,
-   "pnl_pct": -0.76
+   "price": 213.02,
+   "value": 45.53,
+   "pnl": -0.54,
+   "pnl_pct": -1.17
   }
  ],
  "trades": [
