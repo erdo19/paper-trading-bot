@@ -1,5 +1,5 @@
 {
- "total": 3.963,
+ "total": 4.0298,
  "days": {
   "2026-12-08": 0.334,
   "2026-12-09": 0.3559,
@@ -17,13 +17,13 @@
   "2026-12-25": 0.072,
   "2026-12-28": 0.2302,
   "2026-12-29": 0.1312,
-  "2026-12-30": 0.157
+  "2026-12-30": 0.2238
  },
  "cache": {
-  "2026-12-28:BDX": {
+  "2026-12-30:CBOE": {
    "ok": true,
-   "conf": 0.6,
-   "reason": "The trend is intact, with price above both the 50-day and 200-day averages and RSI at 43, so it isn't overbought. The searches found no negative news and no earnings report within days: the next one looks to be weeks away, though the search results gave conflicting dates. Analyst sentiment is mixed (a TD Cowen Hold with a $214 target, a Stifel Buy with a $235 target), and the stock is already near the Hold target, which limits my confidence."
+   "conf": 0.68,
+   "reason": "The court halt on single-stock perpetuals is a setback for Kalshi and Coinbase and arguably a win for Cboe, which joined the challenge to CFTC approval. Search results show Q3 earnings already reported on Oct 30, so none are due within days. The trend is intact (price above both the 50-day and 200-day averages), and RSI of 46.8 is neutral with no overbought risk."
   }
  }
 }

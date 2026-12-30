@@ -3,3 +3,4 @@ closed_at,symbol,pnl,pnl_pct,exit_reason,regime,sector,momentum,news_sentiment,i
 2026-12-10T16:13:26.678792+00:00,CRL,-2.56,-4.79,Exit ajanı: trend bozuldu (fiyat < SMA50),,,,,,,,
 2026-12-15T14:52:20.886043+00:00,MRNA,-3.90,-8.22,Exit ajanı: trend bozuldu (fiyat < SMA50),savunma,Health Care,3.7706,1.0,0,0.6,claude,4
 2026-12-28T16:24:20.206571+00:00,MRNA,-3.39,-7.23,Exit ajanı: trend bozuldu (fiyat < SMA50),saldırı,Health Care,2.1535,-1.0,0,0.6,claude,4
+2026-12-30T15:22:46.981900+00:00,OKTA,5.33,11.09,Exit ajanı: momentum sıralaması düştü (ilk 25 dışında),saldırı,Information Technology,0.4787,0.0,0,0.66,claude,5

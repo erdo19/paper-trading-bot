@@ -1,10 +1,10 @@
 {
-  "cash": 50.82051041322236,
+  "cash": 55.52236102558422,
   "positions": {
     "PTC": {
       "qty": 0.24401088011817065,
       "entry": 196.95843061065673,
-      "peak": 196.9949951171875,
+      "peak": 197.16000366210938,
       "cost": 48.41,
       "signals": {
         "opened_at": "2026-12-09T14:55:30.545594+00:00",
@@ -49,26 +49,10 @@
         "analyst_by": "claude"
       }
     },
-    "OKTA": {
-      "qty": 0.20689034572023351,
-      "entry": 230.60525049591064,
-      "peak": 242.13499450683594,
-      "cost": 48.06,
-      "signals": {
-        "opened_at": "2026-12-24T15:23:03.207826+00:00",
-        "regime": "sald\u0131r\u0131",
-        "momentum": 0.4787,
-        "sector": "Information Technology",
-        "news_sentiment": 0.0,
-        "insider_buys": 0,
-        "analyst_conf": 0.66,
-        "analyst_by": "claude"
-      }
-    },
     "BDX": {
       "qty": 0.21373784271287055,
       "entry": 213.90690305328368,
-      "peak": 214.0800018310547,
+      "peak": 214.2100067138672,
       "cost": 46.07,
       "signals": {
         "opened_at": "2026-12-28T16:24:20.206571+00:00",
@@ -80,10 +64,26 @@
         "analyst_conf": 0.6,
         "analyst_by": "claude"
       }
+    },
+    "CBOE": {
+      "qty": 0.1270717109694953,
+      "entry": 380.4151186065674,
+      "peak": 380.4151186065674,
+      "cost": 48.69,
+      "signals": {
+        "opened_at": "2026-12-30T15:22:46.981900+00:00",
+        "regime": "sald\u0131r\u0131",
+        "momentum": 0.4711,
+        "sector": "Financials",
+        "news_sentiment": -1.0,
+        "insider_buys": 0,
+        "analyst_conf": 0.68,
+        "analyst_by": "claude"
+      }
     }
   },
-  "day": "2026-12-29",
-  "day_start_equity": 289.5167680386125,
-  "trades_today": 0,
+  "day": "2026-12-30",
+  "day_start_equity": 294.2836848662562,
+  "trades_today": 2,
   "halted": false
 }

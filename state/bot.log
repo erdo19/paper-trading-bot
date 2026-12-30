@@ -764,3 +764,26 @@ Toplam değer: $291.41 (başlangıç $300.00)
 🔔 Gün sonu özeti: Değer $290.99 | Bugün $+1.48 | Toplam $-9.01 | 0 işlem | Pozisyonlar: PTC (+0.1%), SN (-0.3%), REGN (-0.6%), OKTA (+5.2%), BDX (+0.2%)
 [2026-12-29 21:45 UTC] Borsa (ana seans) kapalı, işlem yok.
 Claude maliyeti $0.157, 2 web araması (bugün $0.16, toplam $3.96)
+
+1 Failed download:
+['ROP']: OperationalError('database is locked')
+[PAPER] [2026-12-30 15:22 UTC] 500 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: saldırı (SPY 200g ort. üstünde, VIX 15.5) -> en fazla 5 pozisyon
+🔔 🔴 SATIŞ OKTA (kağıt): Tarih: 30.12.2026 10:23:13 (Toronto)
+Adet: 0.2069
+Fiyat: $259.76
+Tutar: $53.39
+Kâr/Zarar: $+5.33
+Neden: Exit ajanı: momentum sıralaması düştü (ilk 25 dışında)
+SAT OKTA @ 259.89 (Exit ajanı: momentum sıralaması düştü (ilk 25 dışında)) PnL $+5.33
+MRNA: Sector ajanı reddetti: Health Care sektöründe zaten REGN, BDX var (limit 2)
+CRL: Sector ajanı reddetti: Health Care sektöründe zaten REGN, BDX var (limit 2)
+Claude maliyeti $0.067, 2 web araması (bugün $0.22, toplam $4.03)
+🔔 🟢 ALIM CBOE (kağıt): Tarih: 30.12.2026 10:23:25 (Toronto)
+Adet: 0.1271
+Fiyat: $380.42
+Tutar: $48.69
+Neden: Scanner: momentum +47% (sıra 6) | Mod: saldırı | Analyst (claude, güven 0.68): The court halt on single-stock perpetuals
+AL CBOE $48.69 @ 380.23 | Scanner: momentum +47% (sıra 6) | Mod: saldırı | Analyst (claude, güven 0.68): The court halt on single-stock perpetuals is a setback for Kalshi and Coinbase and arguably a win for Cboe, which joined the challenge to CFTC approval. Search results show Q3 earnings already reported on Oct 30, so none are due within days. The trend is intact (price above both the 50-day and 200-day averages), and RSI of 46.8 is neutral with no overbought risk.
+Toplam değer: $293.53 (başlangıç $300.00)
