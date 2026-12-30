@@ -787,3 +787,18 @@ Tutar: $48.69
 Neden: Scanner: momentum +47% (sıra 6) | Mod: saldırı | Analyst (claude, güven 0.68): The court halt on single-stock perpetuals
 AL CBOE $48.69 @ 380.23 | Scanner: momentum +47% (sıra 6) | Mod: saldırı | Analyst (claude, güven 0.68): The court halt on single-stock perpetuals is a setback for Kalshi and Coinbase and arguably a win for Cboe, which joined the challenge to CFTC approval. Search results show Q3 earnings already reported on Oct 30, so none are due within days. The trend is intact (price above both the 50-day and 200-day averages), and RSI of 46.8 is neutral with no overbought risk.
 Toplam değer: $293.53 (başlangıç $300.00)
+
+1 Failed download:
+['MSCI']: OperationalError('database is locked')
+[PAPER] [2026-12-30 16:23 UTC] 500 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: savunma (SPY 200g ort. altında, VIX 16.1) -> en fazla 2 pozisyon
+🔔 🔴 SATIŞ CBOE (kağıt): Tarih: 30.12.2026 11:23:52 (Toronto)
+Adet: 0.1271
+Fiyat: $378.05
+Tutar: $47.69
+Kâr/Zarar: $-1.00
+Neden: News ajanı: olumsuz haber akışı (puan -1.00): "Crypto Perpetuals Halt Leaves A Less Obvious ETF Split"
+SAT CBOE @ 378.24 (News ajanı: olumsuz haber akışı (puan -1.00): "Crypto Perpetuals Halt Leaves A Less Obvious ETF Split") PnL $-1.00
+Telegram gönderilemedi (1/3): TimeoutError
+Toplam değer: $292.01 (başlangıç $300.00)

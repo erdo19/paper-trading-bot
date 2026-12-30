@@ -1,16 +1,16 @@
 {
  "summary": [
   {
-   "updated": "2026-12-30T15:24:19+00:00",
+   "updated": "2026-12-30T16:24:29+00:00",
    "market": "açık",
-   "equity": 293.53,
+   "equity": 292.01,
    "start": 300.0,
-   "total_pnl": -6.47,
-   "total_pct": -2.16,
-   "cash": 55.52,
-   "positions": 5,
-   "trades": 15,
-   "regime": "saldırı",
+   "total_pnl": -7.99,
+   "total_pct": -2.66,
+   "cash": 103.21,
+   "positions": 4,
+   "trades": 16,
+   "regime": "savunma",
    "claude_spend": 4.03,
    "claude_budget": 4.0
   }
@@ -18,49 +18,49 @@
  "agents": [
   {
    "agent": "Regime",
-   "status": "saldırı",
-   "output": "saldırı (SPY 200g ort. üstünde, VIX 15.5) → en fazla 5 pozisyon",
-   "last_run": "2026-12-30T15:24:19+00:00",
+   "status": "savunma",
+   "output": "savunma (SPY 200g ort. altında, VIX 16.1) → en fazla 2 pozisyon",
+   "last_run": "2026-12-30T16:24:29+00:00",
    "role": "Piyasa modu ve pozisyon sınırı (SPY + VIX)",
    "when": "her tur"
   },
   {
    "agent": "Scanner",
    "status": "tamam",
-   "output": "127 uygun aday. İlk 5: MRNA +198%, SN +58%, PTC +57%, CRL +50%, REGN +50%",
-   "last_run": "2026-12-30T15:24:19+00:00",
+   "output": "122 uygun aday. İlk 5: MRNA +198%, SN +58%, PTC +57%, CRL +50%, REGN +50%",
+   "last_run": "2026-12-30T16:24:29+00:00",
    "role": "S&P 500 momentum taraması",
    "when": "her tur"
   },
   {
    "agent": "Exit",
-   "status": "satış",
-   "output": "OKTA: momentum sıralaması düştü (ilk 25 dışında)",
-   "last_run": "2026-12-30T15:24:19+00:00",
+   "status": "tamam",
+   "output": "5 pozisyon kontrol edildi, çıkış sinyali yok",
+   "last_run": "2026-12-30T16:24:29+00:00",
    "role": "Stop, iz süren stop, trend kırılması",
    "when": "her tur"
   },
   {
    "agent": "Risk",
    "status": "normal",
-   "output": "Bugün 0 işlem, kill switch kapalı, başlangıca göre $-5.72",
-   "last_run": "2026-12-30T15:24:19+00:00",
+   "output": "Bugün 2 işlem, kill switch kapalı, başlangıca göre $-7.62",
+   "last_run": "2026-12-30T16:24:29+00:00",
    "role": "Kayıp limitleri, kill switch",
    "when": "her tur"
   },
   {
    "agent": "News",
-   "status": "tamam",
-   "output": "CBOE: 4 başlık, duygu -1.00",
-   "last_run": "2026-12-30T15:24:19+00:00",
+   "status": "uyarı",
+   "output": "CBOE: olumsuz haber akışı (puan -1.00): \"Crypto Perpetuals Halt Leaves A Less Obvious ETF Split\"",
+   "last_run": "2026-12-30T16:24:29+00:00",
    "role": "Haber duygusu, ciddi olay nöbeti",
    "when": "her tur"
   },
   {
    "agent": "Entry",
-   "status": "tamam",
-   "output": "Kısa liste: MRNA, CRL, CBOE, PSX",
-   "last_run": "2026-12-30T15:24:19+00:00",
+   "status": "dolu",
+   "output": "Pozisyonlar dolu (4/2), yeni alım aranmadı",
+   "last_run": "2026-12-30T16:24:29+00:00",
    "role": "Kısa liste",
    "when": "boş yer varsa"
   },
@@ -107,24 +107,24 @@
   {
    "agent": "Broker",
    "status": "işlem",
-   "output": "AL CBOE $48.69 @ $380.23",
-   "last_run": "2026-12-30T15:24:19+00:00",
+   "output": "SAT CBOE @ $378.24, K/Z $-1.00",
+   "last_run": "2026-12-30T16:24:29+00:00",
    "role": "Kağıt alım / satım",
    "when": "işlemde"
   },
   {
    "agent": "Journal",
    "status": "kayıt",
-   "output": "OKTA kapanışı kaydedildi (K/Z $+5.33)",
-   "last_run": "2026-12-30T15:24:19+00:00",
+   "output": "CBOE kapanışı kaydedildi (K/Z $-1.00)",
+   "last_run": "2026-12-30T16:24:29+00:00",
    "role": "Kapanan işlemleri sinyalleriyle kaydeder",
    "when": "satışta"
   },
   {
    "agent": "News feed",
    "status": "tamam",
-   "output": "15 yeni kart gönderildi (büyük hareket: OKTA, DDOG, AKAM, CRWD, SKYD)",
-   "last_run": "2026-12-30T15:24:19+00:00",
+   "output": "5 yeni kart gönderildi",
+   "last_run": "2026-12-30T16:24:29+00:00",
    "role": "News Telegram grubuna haber kartları",
    "when": "her tur"
   },
@@ -143,53 +143,52 @@
    "sector": "Information Technology",
    "qty": 0.244011,
    "entry": 196.96,
-   "price": 197.16,
-   "value": 48.11,
-   "pnl": -0.3,
-   "pnl_pct": -0.62
+   "price": 197.04,
+   "value": 48.08,
+   "pnl": -0.33,
+   "pnl_pct": -0.68
   },
   {
    "symbol": "SN",
    "sector": "Consumer Discretionary",
    "qty": 0.194759,
    "entry": 247.79,
-   "price": 247.08,
-   "value": 48.12,
-   "pnl": -0.49,
-   "pnl_pct": -1.01
+   "price": 244.44,
+   "value": 47.61,
+   "pnl": -1.0,
+   "pnl_pct": -2.06
   },
   {
    "symbol": "REGN",
    "sector": "Health Care",
    "qty": 0.045747,
    "entry": 1053.85,
-   "price": 1042.25,
-   "value": 47.68,
-   "pnl": -0.88,
-   "pnl_pct": -1.81
+   "price": 1036.84,
+   "value": 47.43,
+   "pnl": -1.13,
+   "pnl_pct": -2.32
   },
   {
    "symbol": "BDX",
    "sector": "Health Care",
    "qty": 0.213738,
    "entry": 213.91,
-   "price": 214.21,
-   "value": 45.78,
-   "pnl": -0.29,
-   "pnl_pct": -0.62
-  },
-  {
-   "symbol": "CBOE",
-   "sector": "Financials",
-   "qty": 0.127072,
-   "entry": 380.42,
-   "price": 380.23,
-   "value": 48.32,
-   "pnl": -0.37,
-   "pnl_pct": -0.77
+   "price": 213.71,
+   "value": 45.68,
+   "pnl": -0.39,
+   "pnl_pct": -0.85
   }
  ],
  "trades": [
+  {
+   "time": "2026-12-30 16:23",
+   "symbol": "CBOE",
+   "side": "SAT",
+   "price": 378.05,
+   "value": 47.69,
+   "pnl": -1.0,
+   "reason": "News ajanı: olumsuz haber akışı (puan -1.00): \"Crypto Perpetuals Halt Leaves A Less Obvious ETF Split\""
+  },
   {
    "time": "2026-12-30 15:22",
    "symbol": "CBOE",

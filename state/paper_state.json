@@ -1,5 +1,5 @@
 {
-  "cash": 55.52236102558422,
+  "cash": 103.21200946003148,
   "positions": {
     "PTC": {
       "qty": 0.24401088011817065,
@@ -64,26 +64,13 @@
         "analyst_conf": 0.6,
         "analyst_by": "claude"
       }
-    },
-    "CBOE": {
-      "qty": 0.1270717109694953,
-      "entry": 380.4151186065674,
-      "peak": 380.4151186065674,
-      "cost": 48.69,
-      "signals": {
-        "opened_at": "2026-12-30T15:22:46.981900+00:00",
-        "regime": "sald\u0131r\u0131",
-        "momentum": 0.4711,
-        "sector": "Financials",
-        "news_sentiment": -1.0,
-        "insider_buys": 0,
-        "analyst_conf": 0.68,
-        "analyst_by": "claude"
-      }
     }
   },
   "day": "2026-12-30",
   "day_start_equity": 294.2836848662562,
-  "trades_today": 2,
-  "halted": false
+  "trades_today": 3,
+  "halted": false,
+  "news_block": {
+    "CBOE": "2026-12-30"
+  }
 }
