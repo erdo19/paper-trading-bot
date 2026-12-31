@@ -841,3 +841,10 @@ $GC=F: possibly delisted; no price data found  (period=5d)
 Ekip: Analyst Claude (claude-sonnet-5-5)
 Regime: savunma (SPY 200g ort. altında, VIX 17.4) -> en fazla 2 pozisyon
 Toplam değer: $290.83 (başlangıç $300.00)
+
+1 Failed download:
+['DG']: OperationalError('database is locked')
+[PAPER] [2026-12-31 16:22 UTC] 500 hisse tarandı | Claude: açık
+Ekip: Analyst Claude (claude-sonnet-5-5)
+Regime: savunma (SPY 200g ort. altında, VIX 18.4) -> en fazla 2 pozisyon
+Toplam değer: $290.15 (başlangıç $300.00)
