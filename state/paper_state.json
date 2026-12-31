@@ -66,9 +66,9 @@
       }
     }
   },
-  "day": "2026-12-30",
-  "day_start_equity": 294.2836848662562,
-  "trades_today": 3,
+  "day": "2026-12-31",
+  "day_start_equity": 290.8345068848398,
+  "trades_today": 0,
   "halted": false,
   "news_block": {
     "CBOE": "2026-12-30"
