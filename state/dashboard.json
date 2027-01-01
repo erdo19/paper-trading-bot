@@ -1,8 +1,8 @@
 {
  "summary": [
   {
-   "updated": "2026-12-31T21:41:23+00:00",
-   "market": "kapalı",
+   "updated": "2027-01-01T14:36:55+00:00",
+   "market": "açılış öncesi",
    "equity": 289.97,
    "start": 300.0,
    "total_pnl": -10.03,
@@ -132,7 +132,7 @@
    "agent": "Morning brief",
    "status": "gönderildi",
    "output": "Sabah özeti News grubuna gönderildi",
-   "last_run": "2026-12-31T14:38:20+00:00",
+   "last_run": "2027-01-01T14:36:55+00:00",
    "role": "09:00 sabah özeti",
    "when": "hafta içi 09:00"
   }
